@@ -6,4 +6,4 @@
 
 Use the [task template](TASK_EVIDENCE_TEMPLATE.md) for significant work. Update the linked prompt, session, model, capability, decision and approval records where applicable.
 
-- [PLAN-001](stages/02-requirements-analysis/PLAN-001.md) records the marketplace planning intake and missing brief.
+- [PLAN-001](stages/02-requirements-analysis/PLAN-001.md) records the intake, subsequent brief receipt and planning proposal.

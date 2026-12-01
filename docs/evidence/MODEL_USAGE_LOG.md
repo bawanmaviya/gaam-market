@@ -4,3 +4,5 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | INIT-001 | Setup | Not automatically available. Requires participant confirmation. | Not automatically available. Requires participant confirmation. | Medium effort for coordinating multiple documentation requirements and checking organizer sources | Moderate | Scaffold created | No |
 | PLAN-001 | Requirements intake | Not automatically available. Requires participant confirmation. | Not automatically available. Requires participant confirmation. | Higher effort for the substantive planning pass, given the cross-role workflows and financial state | Intake low, planning high | Brief missing | No |
+
+| PLAN-001 planning | Discovery, requirements and architecture | gpt-6.2-astra (session runtime identity) | Not automatically available. Requires participant confirmation. | High recommended for coupled inventory, custody, money and access rules | High | Proposal for review | No model escalation observed |

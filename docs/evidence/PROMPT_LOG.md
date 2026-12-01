@@ -4,3 +4,5 @@
 | --- | --- | --- |
 | INIT-001 | 2026-12-01 | Participant’s attached competition initialization brief, retained in the Codex conversation |
 | PLAN-001 | 2026-12-01 | Participant’s marketplace planning message in this conversation. Detailed brief absent. |
+
+| PLAN-001 planning | 2026-12-01 | Original full attachment titled “Resolve PLAN-001: Complete Village Marketplace Project Requirements”, 37 sections in this conversation. |

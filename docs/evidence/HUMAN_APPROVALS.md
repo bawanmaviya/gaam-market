@@ -7,3 +7,12 @@ Track scope, participant decision, date and source. Use Proposed, Approved, Reje
 | Documentation-only initialization | Approved | Participant's initialization brief |
 | Product scope, stack, architecture, UI and priorities | Pending | Product brief and later participant decisions |
 | Production deployment, repository publication and submission | Pending | Participant approval required |
+
+## Planning decisions awaiting participant approval
+
+1. Accept the one-route, single-shop, whole-basket P0, fixed-price service bookings and the deferrals in the scope matrix.
+2. Approve ADRs 001–004 and the proposed stack, identity provider, separate private-admin controls and spend limit.
+3. Decide on eligible categories, package limits, cutoff/window, backup custody, cancellation/return rules and proof exceptions for the corridor.
+4. Approve demonstration cash handling, collection limits, dispute ownership and service payment acknowledgement. Production fees, taxes, settlements and insurance remain unresolved.
+5. Confirm language reviewer, access to SMS delivery testing, verification evidence and retention, and whether real-user trials are authorized.
+6. Confirm available days, public hosting or runnable-release preference, and deployment/publication approval separately when ready.

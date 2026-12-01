@@ -1,6 +1,6 @@
 # Project overview
 
-This is an individual competition project. The participant owns the product and approves consequential decisions. Codex assists with delivery and records its contributions. Analyze the forthcoming product brief before choosing a stack or starting application work.
+This is an individual competition project. The participant owns the product and approves consequential decisions. Codex assists with delivery and records its contributions. Use the approved scope and architecture once the participant reviews the planning proposal.
 
 ## Competition objectives
 

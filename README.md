@@ -1,6 +1,6 @@
 # Village project
 
-Documentation scaffold for an individual GeeksforGeeks × OpenAI Build with Codex entry. The product brief is pending.
+Documentation scaffold for an individual GeeksforGeeks × OpenAI Build with Codex entry. The Gadha–Himatnagar product brief is available. Review the [MVP proposal](docs/product/MVP_SCOPE.md), [system architecture](docs/architecture/SYSTEM_ARCHITECTURE.md), [risk register](docs/engineering/RISK_REGISTER.md) and [participant decisions](docs/evidence/HUMAN_APPROVALS.md).
 
 - [Competition requirements](docs/competition/COMPETITION_REQUIREMENTS.md)
 - [Progress tracker](docs/competition/COMPETITION_PROGRESS.md)
