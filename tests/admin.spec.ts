@@ -33,7 +33,7 @@ test("operator verifies a pending rider and manages a demo location", async ({
     data: {},
   });
   expect(denial.status()).toBe(403);
-  const creds = JSON.parse(readFileSync(".local/admin.json", "utf8"));
+  const creds = JSON.parse(readFileSync(".local/admin-test.json", "utf8"));
   await admin.goto("/login");
   await admin.locator("[name=email]").fill(creds.email);
   await admin.locator("[name=password]").fill(creds.password);

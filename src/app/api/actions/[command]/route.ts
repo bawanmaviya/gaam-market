@@ -1,3 +1,4 @@
+import {ticket} from "@/lib/google";
 import { NextResponse } from "next/server";
 import { MongoServerError, ObjectId } from "mongodb";
 import { z } from "zod";
@@ -36,19 +37,21 @@ export async function POST(
     const { command } = await params;
     const db = await database(),
       now = new Date();
-    if (command === "register" || command === "login") {
-      const email = emailSchema.parse(data.email?.trim());
+    if (command === "register" || command === "google-register" || command === "login") {
+      const google = command === "google-register" ? await ticket("onboarding") : null;
+      if(command === "google-register" && (!google?.email || !google.subject)) return fail("Google sign-in expired. Start again.",401);
+      const email = emailSchema.parse(google?.email ?? data.email?.trim());
       if (
         !(await allowed(command + ":" + email, 10)) ||
         !(await allowed(command + ":global", 500))
       )
         return fail("Too many attempts. Try again in 15 minutes.", 429);
-      if (command === "register") {
+      if (command !== "login") {
         if (!isPublicRole(data.role))
           return fail("Choose a public account type.");
         const role = data.role,
           profile = profileData(role, data);
-        const password = z
+        const password = google ? undefined : z
           .string()
           .min(12, "Use at least 12 characters for your password.")
           .max(128)
@@ -60,11 +63,12 @@ export async function POST(
           }))
         )
           return fail("Select an active location.");
+        if(google && !(await ticket("onboarding",true)))return fail("Google sign-in expired. Start again.",401);
         const inserted = await db.users.insertOne({
           ...profile,
           role,
           email,
-          passwordHash: await passwordHash(password),
+          ...(google ? {googleSubject:google.subject,emailVerifiedAt:now} : {passwordHash:await passwordHash(password!)}),
           status: role === "customer" ? "approved" : "pending",
           createdAt: now,
           updatedAt: now,

@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
-import { database, env, placeKey } from "../src/lib/db";
+import { database, placeKey } from "../src/server/mongo";
+import { env } from "../src/server/environment";
 import { passwordHash } from "../src/lib/password";
 import { newSecret } from "./totp";
 async function main() {
@@ -13,6 +14,7 @@ async function main() {
     config.MONGODB_URI.includes(",")
   )
     throw Error("Seed requires a loopback development database.");
+  const operatorFile = config.MONGODB_DB === "gaam_market_test" ? ".local/admin-test.json" : ".local/admin.json";
   const { db, locations, users } = await database(),
     now = new Date();
   for (const [name, kind, pin] of [
@@ -69,7 +71,7 @@ async function main() {
       totpSecret = newSecret();
     await mkdir(".local", { recursive: true });
     await writeFile(
-      ".local/admin.json",
+      operatorFile,
       JSON.stringify({ email, password, totpSecret }, null, 2),
       { flag: "wx", mode: 0o600 },
     );
@@ -89,12 +91,12 @@ async function main() {
     });
   }
   console.log(
-    "Demo locations, pilot settings and local operator ready. Private operator credentials: .local/admin.json",
+    "Demo locations, pilot settings and local operator ready. Private operator credentials are in the ignored .local directory.",
   );
 }
 main()
   .then(() => process.exit(0))
-  .catch((e) => {
-    console.error(e.message);
+  .catch(() => {
+    console.error("Local seed failed. Check loopback configuration, database availability and private operator setup.");
     process.exit(1);
   });

@@ -1,4 +1,5 @@
 import Settings from "@/components/Settings";
+import GoogleButton from "@/components/GoogleButton";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -132,6 +133,7 @@ export default async function Workspace({
               {user.name} · {user.email} · {user.status}
             </div>
           ))}
+        {view==="profile" && role!=="admin" && !user.googleSubject && <GoogleButton link/>}
         {view === "notifications" && (
           <div className="panel">
             {user.reviews.length ? (

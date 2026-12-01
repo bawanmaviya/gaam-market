@@ -1,3 +1,5 @@
+import GoogleButton from "@/components/GoogleButton";
+import {ticket} from "@/lib/google";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { isPublicRole, roleNames } from "@/lib/domain";
@@ -12,6 +14,7 @@ export default async function Register({
   const { role } = await params;
   if (!isPublicRole(role)) notFound();
   const t = await dictionary();
+  const google=await ticket("onboarding");
   return (
     <div className="formpage">
       <Link href="/signup">Choose another role</Link>
@@ -21,10 +24,11 @@ export default async function Register({
           ? "Create your account to enter the village market."
           : "Submit your profile for operator review."}
       </p>
-      <ActionForm command="register" button={t.next}>
+      {!google && <GoogleButton role={role}/>}
+      <ActionForm command={google?"google-register":"register"} button={t.next}>
         <input type="hidden" name="role" value={role} />
         <ProfileFields role={role} />
-        <label>
+        {google?<p>Continuing as {google.email}</p>:<><label>
           {t.email}
           <input name="email" type="email" autoComplete="email" required />
         </label>
@@ -40,6 +44,7 @@ export default async function Register({
           />
           <small>Use at least 12 characters.</small>
         </label>
+      </>}
       </ActionForm>
     </div>
   );

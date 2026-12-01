@@ -1,13 +1,7 @@
 import { defineConfig } from "@playwright/test";
 import { existsSync } from "node:fs";
 
-const baseURL = process.env.PLAYWRIGHT_BASE_URL || "http://localhost:3000";
-if (!["localhost", "127.0.0.1", "[::1]"].includes(new URL(baseURL).hostname)) {
-  throw new Error(
-    "The foundation suite creates demonstration records and requires a local server.",
-  );
-}
-
+const baseURL = "http://127.0.0.1:3105";
 const installedChrome =
   process.platform === "win32" &&
   existsSync("C:/Program Files/Google/Chrome/Application/chrome.exe");
@@ -15,6 +9,16 @@ const installedChrome =
 export default defineConfig({
   testDir: "./tests",
   workers: 1,
+  webServer: {
+    command: "node --import tsx scripts/seed.ts && npm run start -- --hostname 127.0.0.1 --port 3105",
+    url: baseURL,
+    reuseExistingServer: false,
+    env: {
+      APP_ORIGIN: baseURL,
+      MONGODB_URI: "mongodb://127.0.0.1:27018",
+      MONGODB_DB: "gaam_market_test",
+    },
+  },
   timeout: 90_000,
   expect: { timeout: 12_000 },
   reporter: "list",

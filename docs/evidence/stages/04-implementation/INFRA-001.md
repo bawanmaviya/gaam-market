@@ -1,0 +1,21 @@
+# Phase 1.5 checkpoint — Atlas configuration pending
+
+The participant approved Phase 1 with documented limitations and requested one external service at a time. Baseline b7c6e40 on main, five local commits, no remote. The GitHub CLI was unavailable. Runtime model gpt-6.2-astra. Actual reasoning effort requires participant confirmation.
+
+Reviewed repository rules, dependencies, Mongo driver and models, auth/session guards, seed and browser fixtures. Retained the existing scrypt and revocable session implementations. Added a server-only application boundary, validated environment settings, extended ignore rules, separated the loopback browser fixture database and added a sanitized read-only Atlas connectivity probe. Public template reserves optional provider keys for later steps.
+
+Read-only local inventory found 21 users, five locations (two labelled demo), one settings record and 20 sessions. Preserve them locally. Start Atlas with a dedicated empty development database. Migrate only specifically approved locations/configuration; never copy local operators or test identities.
+
+Checked five reachable commits for sensitive filenames and selected credential patterns without printing values. No matches. Verified ignore rules for private environment, local operator, generated output and certificates. This bounded scan is not a publication clearance.
+
+Five environment tests passed. Lint, type checking and the local production build passed. Automatic approval review could not authorize the new isolated browser run due to a usage limit. No new Playwright result, Atlas authentication, cloud persistence, hosted CI or deployment is claimed.
+
+Next: owner configures a Free Atlas project, a database-scoped readWrite user for gaam_market_dev, and current-IP access; places the Drivers SRV connection string in ignored .env.local. Then run npm run db:check-atlas and verify authorized writes and restart persistence before moving to Google. Vercel preview and production use separate database names and restricted users. Assess fixed egress and costs before deployment.
+
+## Atlas verified; Google configuration pending
+
+After the participant configured Atlas, npm run db:check-atlas passed against gaam_market_dev. The first sandbox network check failed; the authorized network check succeeded. node --env-file=.env.local scripts/verify-atlas.mjs registered a uniquely named temporary shop through the real HTTP endpoint, restarted a dedicated Next server process, checked the authenticated profile and read back the review, location and settings probe. It removed its temporary business records and session. The verification did not import local accounts, operator credentials, locations or settings.
+
+Prepared Google OpenID Connect authorization-code flow using PKCE, nonce, expiring database-backed browser state, verified Google signatures and the existing application sessions. Explicit linking is limited to the current signed-in non-admin account and matching verified provider email. New identities complete public-role onboarding. Callback path is /api/auth/google/callback. Live Google authentication and linking await the participant's development OAuth client and consent.
+
+Lint, TypeScript, production build, five environment tests and all eleven isolated Phase 1 Playwright tests passed. The browser suite ran against local gaam_market_test rather than Atlas. Provider-specific consent and account-linking tests are still due. No GitHub push or service deployment.
