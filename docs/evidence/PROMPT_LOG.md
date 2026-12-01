@@ -8,3 +8,5 @@
 | PLAN-001 planning | 2026-12-01 | Original full attachment titled “Resolve PLAN-001: Complete Village Marketplace Project Requirements”, 37 sections in this conversation. |
 
 | PLAN-002 | 2026-12-01 | Original 39-section owner revision attached to this conversation. |
+
+| BUILD-001 | 2026-12-01 | Participant's “Architecture Approval and Phase 1 Implementation” message and matching attachment in this conversation. |

@@ -1,3 +1,3 @@
-# Next milestone
+# Current checkpoint
 
-PLAN-002 awaits participant approval. After approval, validate phone verification and Atlas transaction/restore support for the selected pilot tier, then implement five-role access and commercial verification. Use the revised [roadmap](DEVELOPMENT_ROADMAP.md).
+BUILD-001 implements Phase 1. Await participant review before starting Phase 2. Next proposed slice: approved shop owners manage a simple product catalogue and availability, with active-location storefront discovery, ownership checks and integration tests. Single-shop ordering follows catalogue verification. The deadline remains unconfirmed and the final six days remain reserved.

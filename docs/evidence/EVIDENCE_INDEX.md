@@ -9,3 +9,5 @@ Use the [task template](TASK_EVIDENCE_TEMPLATE.md) for significant work. Update 
 - [PLAN-001](stages/02-requirements-analysis/PLAN-001.md) records the intake, subsequent brief receipt and planning proposal.
 
 - [PLAN-002](stages/03-planning-and-architecture/PLAN-002.md) records the current human-led revision, comparison and pending approvals.
+
+- [BUILD-001](stages/04-implementation/BUILD-001.md) records the verified Phase 1 implementation, test outcomes, limitations and local commits.

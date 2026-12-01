@@ -8,3 +8,5 @@
 | PLAN-001 planning | Discovery, requirements and architecture | gpt-6.2-astra (session runtime identity) | Not automatically available. Requires participant confirmation. | High recommended for coupled inventory, custody, money and access rules | High | Proposal for review | No model escalation observed |
 
 | PLAN-002 | Requirements and architecture revision | gpt-6.2-astra (runtime identity) | Not automatically available. Requires participant confirmation. | Higher effort recommended for transactional and commercial edge cases | High | Revised plan for review | No model escalation observed |
+
+| BUILD-001 | Implementation, testing and review | gpt-6.2-astra (runtime identity) | Not automatically available. Requires participant confirmation. | High recommended for session security, access checks and end-to-end integration | High | Verified local Phase 1 | No model escalation recorded |

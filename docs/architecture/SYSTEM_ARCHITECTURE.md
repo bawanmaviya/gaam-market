@@ -27,3 +27,5 @@ Serve thumbnails and paginate search. In-app notifications use durable event IDs
 | Cost and migration | Free 512 MB for development, paid shared and dedicated tiers. Check backup/connection limits. | Free serverless SQL available with compute/storage caps. Paid usage tracks compute and storage. Existing PostgreSQL was a proposal only; no application data, code or migration cost beyond redesign. |
 
 Recommend Atlas for this scope. Revisit PostgreSQL if arbitrary multi-worker scheduling, extensive joins or regulatory reporting becomes central. [Atlas pricing](https://www.mongodb.com/pricing) · [Neon pricing](https://neon.com/pricing)
+
+Phase 1 implementation at commit 3b50200 uses real password authentication keyed by email and hashed revocable database sessions. The local seed provisions a private TOTP-protected operator. The managed phone verification flow above is the preferred later integration. Atlas connectivity uses the MongoDB driver; verification ran on local MongoDB.

@@ -7,3 +7,5 @@ Use only settings available in the participant's environment. When Codex cannot 
 For the substantive PLAN-001 pass, recommended high before starting. The actual setting requires participant confirmation. The runtime identifies the model in the model log.
 
 PLAN-002 recommended higher effort for concurrency, settlement and entitlement changes. Actual selection requires participant confirmation.
+
+BUILD-001 involved high-complexity access control and local integration testing. Actual reasoning effort was not available for verification.
