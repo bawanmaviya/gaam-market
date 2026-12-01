@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
+<title id="title">Evening at the village market</title>
+<desc id="desc">An original illustration of a cyclist carrying a box along a street of shuttered and open shops beneath a leafy tree.</desc>
+<defs>
+  <pattern id="grain" width="37" height="31" patternUnits="userSpaceOnUse"><path d="M3 3h1m10 11h1m16-8h1M3 25h2m19-4h1" stroke="#563f24" stroke-opacity=".16" stroke-width="1.1"/></pattern>
+  <pattern id="shutter" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M0 1h8" stroke="#566951" stroke-width="1.6"/></pattern>
+  <pattern id="roof" width="15" height="7" patternUnits="userSpaceOnUse"><path d="M0 2q4 4 8 0t7 0" fill="none" stroke="#9d5943" stroke-width="1.8"/></pattern>
+  <pattern id="crate" width="25" height="15" patternUnits="userSpaceOnUse"><path d="M1 2h22v11H1zM2 12l20-9" fill="none" stroke="#986e44" stroke-width="1.6"/></pattern>
+  <g id="leaf"><path d="M0 0q8-15 21-14Q17-1 0 0" fill="#335f47"/></g>
+  <g id="wheel"><circle r="34" fill="none" stroke="#273e38" stroke-width="6"/><circle r="29.5" fill="none" stroke="#eadbb2" stroke-width="2"/><path d="M0 0v-30" transform="rotate(0)" stroke="#586e60" stroke-width="1.3"/>
+<path d="M0 0v-30" transform="rotate(30)" stroke="#586e60" stroke-width="1.3"/>
+<path d="M0 0v-30" transform="rotate(60)" stroke="#586e60" stroke-width="1.3"/>
+<path d="M0 0v-30" transform="rotate(90)" stroke="#586e60" stroke-width="1.3"/>
+<path d="M0 0v-30" transform="rotate(120)" stroke="#586e60" stroke-width="1.3"/>
+<path d="M0 0v-30" transform="rotate(150)" stroke="#586e60" stroke-width="1.3"/>
+<path d="M0 0v-30" transform="rotate(180)" stroke="#586e60" stroke-width="1.3"/>
+<path d="M0 0v-30" transform="rotate(210)" stroke="#586e60" stroke-width="1.3"/>
+<path d="M0 0v-30" transform="rotate(240)" stroke="#586e60" stroke-width="1.3"/>
+<path d="M0 0v-30" transform="rotate(270)" stroke="#586e60" stroke-width="1.3"/>
+<path d="M0 0v-30" transform="rotate(300)" stroke="#586e60" stroke-width="1.3"/>
+<path d="M0 0v-30" transform="rotate(330)" stroke="#586e60" stroke-width="1.3"/><circle r="4" fill="#273e38"/></g>
+</defs>
+<path fill="#f4d89f" d="M0 0h800v460H0z"/>
+<circle cx="549" cy="111" r="65" fill="#f6aa63"/>
+<g fill="#fff0cd"><path d="M9 70q18-9 36-5 13-23 36-8 15-8 25 6 20-4 31 7zM312 43q12-10 24-4 11-16 26-3 14-4 22 7zM620 89q12-14 28-10 16-17 32 1 25-5 36 9z"/></g>
+<path d="M0 196q73-24 121-20 70-17 128 2 97-62 195-29 78 21 138-11 63-31 110-17 49 11 108 5v184H0" fill="#b2b48a"/>
+<path d="M0 209q100-37 199-8 49 6 116-16 52-20 106-11 82 18 137-3 77-26 153-15 46 20 89 11v151H0" fill="#91a17d"/>
+<!-- Town skyline, water tank and overhead wires -->
+<g fill="#9b9575"><path d="M397 200v-32h30v-10h23v42h15v-21h21v-9h19v30h18v-45h31v45h19v-15h24v-17h20v32h12v-26h24v32z"/><path d="M488 158v-30h24v30h-3v-15h-18v15zm-4-35q18-15 32 0v8h-32z"/></g>
+<g fill="none" stroke="#7f755e" stroke-linecap="round"><path d="M0 41Q115 122 239 113T476 90Q582 129 708 128t115-21" stroke-width="1.6"/><path d="M0 52Q130 131 238 121T476 96q98 39 219 40t123-14" stroke-width="1"/><path d="M466 86l20 3m-10-7v118" stroke-width="3"/></g>
+<g fill="none" stroke="#675b49" stroke-width="2.2" stroke-linecap="round"><path d="M407 78q6-1 10 5 2-6 8-7m35-10q4 0 7 4 2-5 6-5m-26 29q4-1 7 3 0-4 5-5"/></g>
+<!-- Shops with tile roofs, striped canvas and shaded interiors -->
+<path d="M0 153l113-22 78 22v184H0" fill="#df9d67"/>
+<path d="M0 151l111-23 81 23v9l-82-15L0 166z" fill="#a7654c"/>
+<path d="M0 151l111-23 81 23-83-14L0 159z" fill="url(#roof)"/>
+<path d="M0 173l107-18v15L0 187z" fill="#efbc83"/>
+<path d="M12 205l76-9v110l-76 6z" fill="#587360"/><path d="M12 205l76-9v110l-76 6z" fill="url(#shutter)"/>
+<path d="M102 192l39-2v115h-38z" fill="#895f49"/>
+<path d="M151 134l137-13 79 19v185l-216 4z" fill="#edc798"/>
+<path d="M151 134l137-13 79 19-79-9-137 14z" fill="#ae7758"/>
+<path d="M157 145l127-12v26l-127 10z" fill="#7c8f70"/>
+<path d="M168 152l96-9m-87 15l59-5" fill="none" stroke="#e8dab0" stroke-width="2" stroke-linecap="round"/>
+<path d="M161 202l126-7v112l-126 5z" fill="#3c5648"/>
+<path d="M160 176l127-9 22 32-173 9z" fill="#e8cb9b"/>
+<path d="M160 176l11-.8 -10 32-14 1z" fill="#a95540"/>
+<path d="M182 174.5l11-.8 -6 32-14 1z" fill="#a95540"/>
+<path d="M204 173l11-.8 -2 32-14 1z" fill="#a95540"/>
+<path d="M226 171.5l11-.8 2 32-14 1z" fill="#a95540"/>
+<path d="M248 170l11-.8 6 32-14 1z" fill="#a95540"/>
+<path d="M270 168.5l11-.8 10 32-14 1z" fill="#a95540"/>
+<path d="M136 208l173-9v9l-173 9z" fill="#92563f"/>
+<path d="M165 218l33-1v43l-33 2z" fill="#2f473c"/>
+<g fill="#dec48c"><path d="M207 216h5v13h-5z"/>
+<path d="M217 214h5v13h-5z"/>
+<path d="M227 216h5v13h-5z"/>
+<path d="M237 214h5v13h-5z"/>
+<path d="M247 216h5v13h-5z"/>
+<path d="M257 214h5v13h-5z"/>
+<path d="M267 216h5v13h-5z"/></g>
+<path d="M204 233l77-3m-76 19l76-2" stroke="#9e956d" stroke-width="3"/>
+<g fill="#ae7650"><rect x="210" y="236" width="7" height="10" rx="2"/>
+<rect x="221" y="237" width="7" height="10" rx="2"/>
+<rect x="232" y="238" width="7" height="10" rx="2"/>
+<rect x="243" y="236" width="7" height="10" rx="2"/>
+<rect x="254" y="237" width="7" height="10" rx="2"/>
+<rect x="265" y="238" width="7" height="10" rx="2"/></g>
+<path d="M160 269l131-5v37l-131 5z" fill="#c99866"/><path d="M160 269l131-5v37l-131 5z" fill="url(#crate)"/>
+<g fill="#b66d38"><circle cx="168" cy="266" r="5"/>
+<circle cx="175.5" cy="264" r="5"/>
+<circle cx="183" cy="262" r="5"/>
+<circle cx="190.5" cy="266" r="5"/>
+<circle cx="198" cy="264" r="5"/>
+<circle cx="205.5" cy="262" r="5"/>
+<circle cx="213" cy="266" r="5"/>
+<circle cx="220.5" cy="264" r="5"/>
+<circle cx="228" cy="262" r="5"/>
+<circle cx="235.5" cy="266" r="5"/>
+<circle cx="243" cy="264" r="5"/>
+<circle cx="250.5" cy="262" r="5"/>
+<circle cx="258" cy="266" r="5"/>
+<circle cx="265.5" cy="264" r="5"/>
+<circle cx="273" cy="262" r="5"/>
+<circle cx="280.5" cy="266" r="5"/></g>
+<path d="M308 178l45 4v118h-45z" fill="#ca9f75"/><path d="M315 202h32v98h-32z" fill="#68816c"/><path d="M315 202h32v98h-32z" fill="url(#shutter)"/>
+<path d="M358 174l103-1 52 15v122H358z" fill="#c5ba90"/><path d="M353 174l110-5 54 16v8l-59-14-105 4z" fill="#aa8264"/>
+<path d="M365 202h82v88h-82z" fill="#657867"/><path d="M365 202h82v88h-82z" fill="url(#shutter)"/>
+<path d="M355 194h104l7 10-115 1z" fill="#a68451"/>
+<path d="M459 209l37 6v73l-37-1z" fill="#879784"/>
+<!-- Road and afternoon shadows -->
+<path d="M0 314q284-26 504-26 127-2 296-6v178H0z" fill="#ddb88a"/>
+<path d="M0 322q230-27 500-31L0 343z" fill="#a18e72"/>
+<path d="M0 372q192-25 343-56 125-22 310-25-106 4-202 30-113 32-224 70L0 452z" fill="#eed0a1"/>
+<path d="M0 452q205-67 344-97 129-27 296-58-141 39-273 77l-236 86H0z" fill="#e9c69a"/>
+<g stroke="#b79772" fill="none" stroke-linecap="round"><path d="M16 366l31-5m45 40l21-7m56-66l31-5m341 72l29-4m83-31l30-4m-45 36l11-1m-92 20l19-3m-181-54l13-3"/></g>
+<!-- Banyan canopy frames market -->
+<path d="M733 333q11-52 8-112l-11-79-52-50 10-8 50 36-8-71 17-6 15 87 30-65 11 6-30 93q7 94-3 157l11 9-26 7z" fill="#655d42"/>
+<path d="M746 329q14-78 1-158m7 21l12-39" fill="none" stroke="#90805b" stroke-width="4"/>
+<path d="M574 0h226v122q-22 7-38-4-14 7-30 1-23 4-28-10-27 8-39-7-18 4-29-13-19 3-30-13-22 5-28-13-29 4-29-15-19-11-10-24-14-16 4-24z" fill="#536f4c"/>
+<path d="M590 0h210v85q-10 14-29 8-17 7-32-6-23 9-30-7-28 7-42-11-26 3-30-17-20 4-32-13-21 2-22-12-18-11-7-27z" fill="#3b6047"/>
+<use href="#leaf" transform="translate(585 10) rotate(0) scale(0.45)"/>
+<use href="#leaf" transform="translate(628 29) rotate(39) scale(0.5700000000000001)"/>
+<use href="#leaf" transform="translate(671 48) rotate(78) scale(0.69)"/>
+<use href="#leaf" transform="translate(714 67) rotate(117) scale(0.81)"/>
+<use href="#leaf" transform="translate(757 23) rotate(156) scale(0.45)"/>
+<use href="#leaf" transform="translate(800 42) rotate(15) scale(0.5700000000000001)"/>
+<use href="#leaf" transform="translate(627 61) rotate(54) scale(0.69)"/>
+<use href="#leaf" transform="translate(670 17) rotate(93) scale(0.81)"/>
+<use href="#leaf" transform="translate(713 36) rotate(132) scale(0.45)"/>
+<use href="#leaf" transform="translate(756 55) rotate(171) scale(0.5700000000000001)"/>
+<use href="#leaf" transform="translate(799 11) rotate(30) scale(0.69)"/>
+<use href="#leaf" transform="translate(626 30) rotate(69) scale(0.81)"/>
+<use href="#leaf" transform="translate(669 49) rotate(108) scale(0.45)"/>
+<use href="#leaf" transform="translate(712 68) rotate(147) scale(0.5700000000000001)"/>
+<use href="#leaf" transform="translate(755 24) rotate(6) scale(0.69)"/>
+<use href="#leaf" transform="translate(798 43) rotate(45) scale(0.81)"/>
+<use href="#leaf" transform="translate(625 62) rotate(84) scale(0.45)"/>
+<use href="#leaf" transform="translate(668 18) rotate(123) scale(0.5700000000000001)"/>
+<use href="#leaf" transform="translate(711 37) rotate(162) scale(0.69)"/>
+<use href="#leaf" transform="translate(754 56) rotate(21) scale(0.81)"/>
+<use href="#leaf" transform="translate(797 12) rotate(60) scale(0.45)"/>
+<use href="#leaf" transform="translate(624 31) rotate(99) scale(0.5700000000000001)"/>
+<use href="#leaf" transform="translate(667 50) rotate(138) scale(0.69)"/>
+<use href="#leaf" transform="translate(710 69) rotate(177) scale(0.81)"/>
+<use href="#leaf" transform="translate(753 25) rotate(36) scale(0.45)"/>
+<use href="#leaf" transform="translate(796 44) rotate(75) scale(0.5700000000000001)"/>
+<use href="#leaf" transform="translate(623 63) rotate(114) scale(0.69)"/>
+<use href="#leaf" transform="translate(666 19) rotate(153) scale(0.81)"/>
+<use href="#leaf" transform="translate(709 38) rotate(12) scale(0.45)"/>
+<use href="#leaf" transform="translate(752 57) rotate(51) scale(0.5700000000000001)"/>
+<use href="#leaf" transform="translate(795 13) rotate(90) scale(0.69)"/>
+<use href="#leaf" transform="translate(622 32) rotate(129) scale(0.81)"/>
+<use href="#leaf" transform="translate(665 51) rotate(168) scale(0.45)"/>
+<use href="#leaf" transform="translate(708 70) rotate(27) scale(0.5700000000000001)"/>
+<use href="#leaf" transform="translate(751 26) rotate(66) scale(0.69)"/>
+<g stroke="#596f47" fill="none" stroke-width="1.3"><path d="M678 85q-3 26-1 47m-6-45q-7 44-3 63m47-48q-4 29-2 41"/></g>
+<!-- Cyclist and parcel -->
+<ellipse cx="491" cy="368" rx="108" ry="9" fill="#9c9571" opacity=".65"/>
+<g transform="translate(387 224)">
+<use href="#wheel" x="31" y="106"/><use href="#wheel" x="151" y="106"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M31 106l38-60 25 62-63-2 77-56 31-1m-45 59l43-59 14 57" stroke="#2c6753" stroke-width="5"/><path d="M68 46l-4-11m74 16l-8-22 12-4" stroke="#475a4c" stroke-width="4"/><path d="M59 34h18" stroke="#34453a" stroke-width="6"/><path d="M11 67h51l-26 37" stroke="#456756" stroke-width="3"/></g>
+<path d="M8 40l36-3 5 28-39 3z" fill="#c79757"/><path d="M44 37l12 4 3 22-10 2z" fill="#a17745"/><path d="M8 40l9-5 31-2 8 8-12-4z" fill="#dbad70"/><path d="M23 37l4 29m11-30l4 28" stroke="#887145" stroke-width="2"/>
+<path d="M67 32q9 0 15 6l15 25-7 28-9-1 4-25-21-18z" fill="#42554a"/><path d="M81 88l10 2 9 5q1 4-7 3l-14-4z" fill="#343d36"/>
+<path d="M66 31l22-3q5 7 8 16l12 21-12 34-10-3 7-30-23-20z" fill="#30483f"/>
+<path d="M86 95l11 2 7 5q7 3 5 6l-24-3z" fill="#463e34"/>
+<path d="M68 32q0-23 9-49 5-15 17-18 10-2 17 10l3 15-17 14-8 29z" fill="#c86d45"/>
+<path d="M75 26l9-26m-5 31l8-12m5-25l10-7" fill="none" stroke="#a0553c" stroke-width="2"/>
+<path d="M98-32l4-12 13 8-5 15z" fill="#a46c4b"/>
+<path d="M103-57q11-7 19 2l-1 9 4 5-4 2q0 9-8 9-7-2-13-10z" fill="#b9815b"/>
+<path d="M97-45q-4-14 4-21 15-10 24 5l2 7-17-2-5 7-1 6z" fill="#314139"/>
+<path d="M101-24q10-4 14 8l9 25 16 11-5 6-24-13-13-24z" fill="#e3a170"/><path d="M100-24q9-6 15 5l5 13-15 6-7-13q-3-5 2-11z" fill="#c76d44"/><path d="M136 19q7-1 11 4l-1 5-10-2-4-4z" fill="#ad7752"/>
+</g>
+<path d="M683 333q18-6 32-4 28-12 53-6 20-8 32-5v14l-117 8z" fill="#89916b"/>
+<path d="M0 0h800v460H0z" fill="url(#grain)"/>
+</svg>

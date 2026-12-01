@@ -1,0 +1,177 @@
+import Settings from "@/components/Settings";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  LayoutDashboard,
+  UserRound,
+  Bell,
+  MapPin,
+  ClipboardCheck,
+} from "lucide-react";
+import { requireRole } from "@/lib/session";
+import { database } from "@/lib/db";
+import {
+  roleNames,
+  isPublicRole,
+  permissions,
+  hasPermission,
+  type Role,
+} from "@/lib/domain";
+import { dictionary } from "@/lib/locale";
+import ProfileFields from "@/components/ProfileFields";
+import { ActionForm } from "@/components/ActionForm";
+import { Verification, Locations } from "@/components/Admin";
+export default async function Workspace({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ section: string; view: string }>;
+  searchParams: Promise<{ saved?: string }>;
+}) {
+  const { section, view } = await params;
+  if (!isPublicRole(section) && section !== "admin") notFound();
+  const role: Role = section,
+    user = await requireRole(role),
+    t = await dictionary();
+  const nav = [
+    { id: "dashboard", title: "Overview", Icon: LayoutDashboard },
+    { id: "profile", title: "My profile", Icon: UserRound },
+    { id: "notifications", title: "Notices", Icon: Bell },
+  ];
+  if (role === "admin") {
+    if (user.status !== "approved") notFound();
+    nav.push(
+      { id: "verification", title: "Verification", Icon: ClipboardCheck },
+      { id: "locations", title: "Locations", Icon: MapPin },
+      { id: "settings", title: "Pilot settings", Icon: ClipboardCheck },
+    );
+  }
+  const item = nav.find((n) => n.id === view);
+  if (!item) notFound();
+  const base = "/" + role + "/";
+  const saved = (await searchParams).saved;
+  return (
+    <div className="wrap workspace">
+      <aside>
+        <p className="eyebrow">{roleNames[role]}</p>
+        <h2>My workspace</h2>
+        <nav aria-label="Dashboard navigation">
+          {nav.map(({ id, title, Icon }) => (
+            <Link
+              key={id}
+              href={base + id}
+              aria-current={id === view ? "page" : undefined}
+            >
+              <Icon size={18} />
+              {title}
+            </Link>
+          ))}
+        </nav>
+        <ActionForm command="logout" button={t.out} />
+      </aside>
+      <section className="workspace-body">
+        <h1>
+          {view === "dashboard" ? roleNames[role] + " dashboard" : item.title}
+        </h1>
+        {saved && (
+          <p role="status" className="notice">
+            Changes saved.
+          </p>
+        )}
+        {view === "dashboard" && (
+          <>
+            <article className="panel">
+              <span className="pill">{user.status}</span>
+              <h2>Welcome, {user.name}</h2>
+              <p>
+                {user.status === "approved"
+                  ? "Your account is ready."
+                  : user.status === "pending"
+                    ? "Your profile is awaiting operator review. You can update your details while you wait."
+                    : (user.reviews.at(-1)?.reason ??
+                      "Contact the operator about your account.")}
+              </p>
+              <Link href={base + "profile"}>View my profile</Link>
+            </article>
+            {role === "customer" ? (
+              <div className="buttons">
+                <Link className="button" href="/shops">
+                  {t.shopAction}
+                </Link>
+                <Link className="button light" href="/services">
+                  {t.serviceAction}
+                </Link>
+              </div>
+            ) : role === "admin" ? (
+              <AdminCounts />
+            ) : (
+              <article className="panel">
+                <h2>Marketplace access</h2>
+                <p>
+                  {hasPermission(role, user.status, permissions[role][0])
+                    ? "Verified for " +
+                      permissions[role][0].toLowerCase() +
+                      " when the marketplace opens."
+                    : "Commercial actions require approval."}
+                </p>
+              </article>
+            )}
+          </>
+        )}
+        {view === "profile" &&
+          (isPublicRole(role) ? (
+            <ActionForm command="profile" button={t.save} className="panel">
+              <p>
+                {user.email} · {user.status}
+              </p>
+              <input type="hidden" name="version" value={user.version} />
+              <ProfileFields role={role} user={user} />
+            </ActionForm>
+          ) : (
+            <div className="panel">
+              {user.name} · {user.email} · {user.status}
+            </div>
+          ))}
+        {view === "notifications" && (
+          <div className="panel">
+            {user.reviews.length ? (
+              <ul>
+                {user.reviews.toReversed().map((r, i) => (
+                  <li key={i}>
+                    {r.to} · {r.reason}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>
+                {user.status === "pending"
+                  ? "Your application has been submitted for verification."
+                  : "You have no new notices."}
+              </p>
+            )}
+          </div>
+        )}
+        {view === "settings" && <Settings />}
+        {view === "verification" && <Verification />}
+        {view === "locations" && <Locations />}
+      </section>
+    </div>
+  );
+}
+async function AdminCounts() {
+  const db = await database();
+  const [n, p] = await Promise.all([
+    db.users.countDocuments({ status: "pending" }),
+    db.locations.countDocuments({ active: true }),
+  ]);
+  return (
+    <div className="grid2">
+      <Link className="panel" href="/admin/verification">
+        <h2>{n} pending</h2>Review participants
+      </Link>
+      <Link className="panel" href="/admin/locations">
+        <h2>{p} active</h2>Manage locations
+      </Link>
+    </div>
+  );
+}
