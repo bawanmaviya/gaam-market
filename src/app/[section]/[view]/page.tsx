@@ -1,3 +1,5 @@
+import PrivateImages from "@/components/PrivateImages";
+import {storageConfigured} from "@/server/storage";
 import Settings from "@/components/Settings";
 import GoogleButton from "@/components/GoogleButton";
 import Link from "next/link";
@@ -133,6 +135,7 @@ export default async function Workspace({
               {user.name} · {user.email} · {user.status}
             </div>
           ))}
+        {view==="profile" && user.status!=="suspended" && storageConfigured() && <PrivateImages/>}
         {view==="profile" && role!=="admin" && !user.googleSubject && <GoogleButton link/>}
         {view === "notifications" && (
           <div className="panel">

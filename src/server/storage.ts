@@ -1,0 +1,25 @@
+import {S3Client,PutObjectCommand,GetObjectCommand,DeleteObjectCommand} from "@aws-sdk/client-s3";
+import {env} from "./environment";
+
+let client:S3Client|undefined;
+export function storageConfigured(){const e=env();return Boolean(e.AWS_REGION && e.AWS_S3_BUCKET);}
+function target(){
+  const {AWS_REGION:region,AWS_S3_BUCKET:bucket}=env();
+  if(!region||!bucket)throw new Error("S3 configuration required.");
+  client??=new S3Client({region});
+  return {client,bucket};
+}
+export async function putImage(key:string,body:Buffer){
+  const {client,bucket}=target();
+  await client.send(new PutObjectCommand({Bucket:bucket,Key:key,Body:body,ContentType:"image/webp",ServerSideEncryption:"AES256",CacheControl:"private, no-store"}));
+}
+export async function getImage(key:string){
+  const {client,bucket}=target();
+  const result=await client.send(new GetObjectCommand({Bucket:bucket,Key:key}));
+  if(!result.Body)throw new Error("Image unavailable");
+  return result.Body.transformToWebStream();
+}
+export async function deleteImage(key:string){
+  const {client,bucket}=target();
+  await client.send(new DeleteObjectCommand({Bucket:bucket,Key:key}));
+}
