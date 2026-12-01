@@ -1,0 +1,11 @@
+# Judging criteria and evidence coverage
+
+Weights supplied by the participant. Organizer rubric pending.
+
+| Criterion | Points | Current evidence | Gap |
+| --- | ---: | --- | --- |
+| Lifecycle Coverage and Depth | 30 | [Provisional mapping](LIFECYCLE_MAPPING.md) | Official stage requirements and execution evidence |
+| Codex Capability Use and Fit | 25 | [Capability log](../evidence/CODEX_CAPABILITIES.md) | Application delivery and verification evidence |
+| Model and Reasoning-Effort Discipline | 20 | [Model log](../evidence/MODEL_USAGE_LOG.md) | Participant confirmation of actual settings |
+| Working Result and Engineering Craft | 15 | [Testing plan](../testing/TEST_STRATEGY.md) | Working release and executed checks |
+| Problem Worth Solving and Originality | 10 | [Product discovery outline](../product/PROBLEM_STATEMENT.md) | Product brief and validation |

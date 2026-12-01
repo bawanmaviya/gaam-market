@@ -1,0 +1,9 @@
+# Evidence index
+
+| ID | Activity | Status |
+| --- | --- | --- |
+| [INIT-001](stages/01-problem-understanding/INIT-001.md) | Competition workspace initialization | Completed |
+
+Use the [task template](TASK_EVIDENCE_TEMPLATE.md) for significant work. Update the linked prompt, session, model, capability, decision and approval records where applicable.
+
+- [PLAN-001](stages/02-requirements-analysis/PLAN-001.md) records the marketplace planning intake and missing brief.

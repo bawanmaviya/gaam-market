@@ -1,0 +1,83 @@
+# INIT-001 — Competition workspace initialization
+
+- **Date and stage** 2026-12-01. Setup under provisional problem understanding.
+- **Objective and prompt** Establish a documentation-only baseline. See the [prompt log](../../PROMPT_LOG.md).
+- **Model and reasoning effort** Not automatically available. Requires participant confirmation. See [selection rationale](../../MODEL_USAGE_LOG.md).
+- **Initial state and files inspected** The workspace was empty. PowerShell enumerated hidden entries and Git commands queried the repository root, branch, status and history. The participant brief was read from the supplied attachment.
+- **Plan and decisions** Inspect first, check organizer sources, then scaffold linked templates and trackers. Use provisional activities until official stage requirements are available. Defer application and CI configuration until the brief and stack are known.
+- **Tools and capabilities** PowerShell and Git inspection, web search and organizer page review, multi-file documentation.
+- **Files created** Root guides and ignore rules, competition and project documentation, GitHub review templates, and linked evidence logs and stage records.
+- **Files modified** None pre-existing.
+- **Findings and resolution** The organizer's public page establishes contest context. Detailed rules are tracked in the [verification register](../../../competition/COMPETITION_REQUIREMENTS.md).
+- **Tests and results** See [init verification](../../../testing/TEST_RESULTS.md).
+- **Commit** Pending.
+- **Screenshots and artifacts** No screenshots captured. Supporting records appear in the [evidence index](../../EVIDENCE_INDEX.md).
+- **Human approval** Participant authorized documentation-only setup in the brief.
+- **Limitations and remaining work** Obtain organizer rules and the full product brief. Confirm actual model and effort with the participant.
+- **Status** Completed documentation setup.
+
+## Verified file inventory
+
+All 61 paths were created during initialization. The closeout updated the Evidence Pack README and this task record. Git also created its local repository metadata.
+
+- `.github/ISSUE_TEMPLATE/bug_report.md`
+- `.github/pull_request_template.md`
+- `.gitignore`
+- `AGENTS.md`
+- `CHANGELOG.md`
+- `CONTRIBUTING.md`
+- `README.md`
+- `SECURITY.md`
+- `docs/architecture/API_DESIGN.md`
+- `docs/architecture/DATABASE_DESIGN.md`
+- `docs/architecture/ROLE_PERMISSIONS.md`
+- `docs/architecture/SYSTEM_ARCHITECTURE.md`
+- `docs/architecture/USER_FLOWS.md`
+- `docs/architecture/decisions/ADR-TEMPLATE.md`
+- `docs/competition/COMPETITION_PROGRESS.md`
+- `docs/competition/COMPETITION_REQUIREMENTS.md`
+- `docs/competition/JUDGING_CRITERIA.md`
+- `docs/competition/LIFECYCLE_MAPPING.md`
+- `docs/competition/SUBMISSION_CHECKLIST.md`
+- `docs/engineering/CODE_REVIEW.md`
+- `docs/engineering/DEVELOPMENT_ROADMAP.md`
+- `docs/engineering/KNOWN_ISSUES.md`
+- `docs/engineering/TASK_TRACKER.md`
+- `docs/engineering/TECHNICAL_DEBT.md`
+- `docs/evidence/CODEX_CAPABILITIES.md`
+- `docs/evidence/DECISION_LOG.md`
+- `docs/evidence/EVIDENCE_INDEX.md`
+- `docs/evidence/HUMAN_APPROVALS.md`
+- `docs/evidence/MODEL_USAGE_LOG.md`
+- `docs/evidence/PROMPT_LOG.md`
+- `docs/evidence/README.md`
+- `docs/evidence/REASONING_EFFORT_LOG.md`
+- `docs/evidence/SCREENSHOT_INDEX.md`
+- `docs/evidence/SESSION_LOG.md`
+- `docs/evidence/TASK_EVIDENCE_TEMPLATE.md`
+- `docs/evidence/artifacts/README.md`
+- `docs/evidence/stages/01-problem-understanding/INIT-001.md`
+- `docs/evidence/stages/01-problem-understanding/README.md`
+- `docs/evidence/stages/02-requirements-analysis/README.md`
+- `docs/evidence/stages/03-planning-and-architecture/README.md`
+- `docs/evidence/stages/04-implementation/README.md`
+- `docs/evidence/stages/05-testing/README.md`
+- `docs/evidence/stages/06-review-and-improvement/README.md`
+- `docs/evidence/stages/07-deployment-and-operation/README.md`
+- `docs/evidence/stages/08-automation/README.md`
+- `docs/operations/AUTOMATION.md`
+- `docs/operations/BACKUP_RECOVERY.md`
+- `docs/operations/DEPLOYMENT.md`
+- `docs/operations/INCIDENT_RESPONSE.md`
+- `docs/operations/MONITORING.md`
+- `docs/product/ACCEPTANCE_CRITERIA.md`
+- `docs/product/BUSINESS_ANALYSIS.md`
+- `docs/product/MVP_SCOPE.md`
+- `docs/product/PROBLEM_STATEMENT.md`
+- `docs/product/PRODUCT_REQUIREMENTS.md`
+- `docs/product/USER_PERSONAS.md`
+- `docs/product/USER_STORIES.md`
+- `docs/testing/BUG_REPORTS.md`
+- `docs/testing/TEST_CASES.md`
+- `docs/testing/TEST_RESULTS.md`
+- `docs/testing/TEST_STRATEGY.md`

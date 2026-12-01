@@ -1,0 +1,34 @@
+# Task evidence
+
+- **Evidence ID**
+- **Date**
+- **Lifecycle stage**
+- **Task title**
+- **Task objective**
+- **User request**
+- **Original prompt reference**
+- **Model used**
+- **Reasoning effort**
+- **Model/effort verification source**
+- **Why this model and effort were selected**
+- **Codex capabilities used**
+- **Tools used**
+- **Commands executed**
+- **Initial repository state**
+- **Relevant files inspected**
+- **Implementation plan**
+- **Alternatives considered**
+- **Decision summary**
+- **Files created**
+- **Files modified**
+- **Problems discovered**
+- **Solutions implemented**
+- **Tests executed**
+- **Actual test results**
+- **Git commit reference**
+- **Screenshot references**
+- **Other artifact references**
+- **Human approval**
+- **Known limitations**
+- **Remaining work**
+- **Final task status**
