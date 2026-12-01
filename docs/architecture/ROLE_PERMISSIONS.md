@@ -1,15 +1,11 @@
-# Membership and ownership policy
+# Role routing and authority
 
-Every protected action requires a verified session, an eligible active membership, a permitted command, a scoped resource and a valid state. Commercial approvals are independent. Public signup accepts only four role codes. Private admin accounts use separate privileged sessions and MFA. Default deny.
+| Verified session | Route | Commands and visibility |
+|---|---|---|
+| Customer | /customer | Own cart, orders, address, PIN, booking, agreed price, completion, reviews and support. Free. |
+| Shop Owner | /shop | Own catalogue, accept/ready, release to assigned rider, confirm actual UPI/COD receipt and access own sales, unpaid orders and renewal. |
+| Delivery Partner | /delivery | Eligible route list, claim or decline, assigned stops, pickup/drop proof, report remittance and own earnings/exposure. Free. |
+| Service Provider | /provider | Own profile, availability, listing, accept/reschedule/start jobs, propose agreed fee and renew. |
+| Super Admin | /admin | MFA, role approval, commercial settings, routes, COD exception review, subscription receipts, promotion/coupon management, audit. |
 
-| Resource | Customer | Shop owner | Delivery partner | Service provider | Super Admin |
-|---|---|---|---|---|---|
-| Profile/application | Own identity/address | Own shop application | Own vehicle/route application | Own service application | Review minimum necessary evidence and audit decisions |
-| Catalogue | Browse eligible | Manage own shop/SKUs | Package manifest only | Manage own listings | Categories, moderation, zones |
-| Order | Create/read/cancel own | Accept/prepare own suborder | Assigned parcel only | — | Monitor and resolve cases |
-| Trip and custody | Own delivery status/proof | Own pickup proof | Accept offer, assigned stops and proof submission | — | Configure trip, dispatch, recover |
-| Booking | Request/confirm/review own | — | — | Own listing jobs and availability | Resolve audited exception |
-| Money | Own receipts | Own sales balances | Own cash balance | Own acknowledged earnings | Reconcile, correct with audit |
-| Notifications/cases | Own | Own | Own | Own | Assigned operations cases and aggregate counts |
-
-Auth-to-destination map: customer → /customer, shop → /shop, delivery → /delivery, provider → /provider, admin → /admin. Unknown destination resolves from server membership. Pending, rejected or suspended membership → /application/status. A switch revalidates membership and clears prior dashboard data. Addresses are limited to active fulfilment, and public provider cards expose service area only.
+One user may hold independently verified memberships. Four public signup cards exclude admin. Pending or rejected applicants land on application status; eligible returning users enter their last permitted dashboard. Switching roles revalidates server membership. Keep admin sessions separate. Expired commercial access blocks acquisition only: history, renewal, settlement and completion remain accessible. Suspensions for safety go through operator-led resolution. Default deny unknown commands and cross-owner reads.

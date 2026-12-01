@@ -6,3 +6,5 @@
 | PLAN-001 | Requirements intake | Not automatically available. Requires participant confirmation. | Not automatically available. Requires participant confirmation. | Higher effort for the substantive planning pass, given the cross-role workflows and financial state | Intake low, planning high | Brief missing | No |
 
 | PLAN-001 planning | Discovery, requirements and architecture | gpt-6.2-astra (session runtime identity) | Not automatically available. Requires participant confirmation. | High recommended for coupled inventory, custody, money and access rules | High | Proposal for review | No model escalation observed |
+
+| PLAN-002 | Requirements and architecture revision | gpt-6.2-astra (runtime identity) | Not automatically available. Requires participant confirmation. | Higher effort recommended for transactional and commercial edge cases | High | Revised plan for review | No model escalation observed |

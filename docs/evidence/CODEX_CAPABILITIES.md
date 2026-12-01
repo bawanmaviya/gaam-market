@@ -7,3 +7,5 @@
 | Multi-file documentation | INIT-001, create a reusable evidence workflow | Created repository guides, logs, templates and trackers | [Evidence index](EVIDENCE_INDEX.md) |
 
 | Repository exploration, primary-source research, multi-file editing and Git diff review | PLAN-001, plan an auditable MVP and check feasibility | Product, architecture, risk and schedule proposals ready for participant review | [Planning record](stages/02-requirements-analysis/PLAN-001.md) |
+
+| Source comparison, multi-file revision and diff review | PLAN-002 | Traced changed business rules through storage, APIs, UX, tests, costs and evidence | [Revision record](stages/03-planning-and-architecture/PLAN-002.md) |

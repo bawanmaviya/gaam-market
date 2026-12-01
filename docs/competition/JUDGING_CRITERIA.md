@@ -11,3 +11,5 @@ Weights supplied by the participant. Organizer rubric pending.
 | Problem Worth Solving and Originality | 10 | [Product discovery outline](../product/PROBLEM_STATEMENT.md) | Product brief and validation |
 
 PLAN-001 contributes source-attributed discovery hypotheses, scope and acceptance criteria, decision records, model selection and observable Codex research/editing. See the [planning record](../evidence/stages/02-requirements-analysis/PLAN-001.md). Market validation and implementation results remain outstanding.
+
+PLAN-002 contributes evidence of owner-directed simplification, current-source cost research, explicit concurrency trade-offs and revised release checks. [Revision record](../evidence/stages/03-planning-and-architecture/PLAN-002.md)

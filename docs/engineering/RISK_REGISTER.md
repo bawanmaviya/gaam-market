@@ -1,21 +1,16 @@
 # Pilot risk register
 
-Likelihood and severity are planning estimates (L/M/H). Validate them with pilot observations. Each recovery must preserve the event history.
-
-| Risk / affected area | Likelihood / severity | Prevention | Recovery | Test or field check |
+| Risk / area | Likelihood / severity | Prevent | Recover | Verify |
 |---|---|---|---|---|
-| Double tap or lost checkout response | H/H | Idempotency key and payload hash, atomic order | Fetch original receipt | Parallel identical requests and timeout after commit |
-| Stale stock, rejection or partial basket | H/M | Whole-basket confirmation; conditional reserve for counted stock | Decline, release once and permit reordering | Two buyers, last unit; reject twice |
-| Price change, cancellation or wrong tax | M/H | Server quote, effective policy and snapshot; cancel by state | Requote with consent or reverse original entries | Change price mid-checkout; assert totals and rounding |
-| Missed cutoff or overloaded trip | H/H | Check cutoff, dimensions, stops and capacity under lock | Notify, obtain new window or cancel | Boundary second and concurrent final parcel |
-| Rider no-show or duplicate assignment | M/H | Unique active claim, backup roster | Reassign before pickup; supervised transfer after custody | Two riders accept; dropout before and after pickup |
-| Refused COD, failed proof or damaged parcel | M/H | Limits per buyer/rider, sealed pack, single-use proof | Return receipt, suspend disputed allocation, contact support | Wrong/expired/replayed proof and failed return |
-| Duplicate receipt, short handover | M/H | Unique journal event, counted cash, independent admin acknowledgement | Outstanding variance and documented adjustment | Replay and short/over amount |
-| Online success without order or repeated webhook (later) | M/H | Pending local order first, signed events, deduplication | Reconcile provider reference; refund unmatched funds | Duplicate/out-of-order events, amount mismatch |
-| Overlapping jobs, no-shows or unapproved extras | H/M | DB interval exclusion, time buffer, fixed scope, explicit confirmation | Release slot, case or agreed new booking | Race, adjacent slots, unavailable customer, contested job |
-| Unauthorized reads, stale roles or leaked IDs | M/H | Scope queries, recheck membership, MFA, private uploads | Revoke, investigate audit trail, expire links | Cross-account/role matrix including revoked user |
-| Unsafe delivery/home visit or prohibited goods | M/H | Allowlisted categories, verified adults for commercial pilot, incident contact and coverage review | Stop assignment, safe return/escalation and suspend listing | Tabletop damaged parcel and unsafe visit |
-| Low demand or excessive stops | H/H | Trial with known window and shop cluster | Reduce frequency or test staffed collection | Measure contribution and added rider minutes |
-| OTP outage, slow network or lost device | M/H | Rate limits, throttled retry, clear pending state | Resume after verification, revoke session via support | Expired OTP, reconnect after commit |
-| Private upload or backup exposure | M/H | Isolated bucket, content validation, least privilege, encrypted backup | Quarantine, revoke access and restore in isolated environment | Invalid file, expired URL, restore rehearsal |
-| Deadline or translation shortfall | M/H | Early vertical slice, P0 freeze, native-language review | Drop P1, ship verified runnable release | Daily scope check and three-language walkthrough |
+| Repeat checkout, stale stock or price | High/high | Request key, snapshot and seller confirmation | Refetch receipt or invite consented reorder | Parallel retry and changed quote |
+| Two claims, oversize or missed route | Medium/high | Conditional claim, rider capacity counter, server cutoff | Release before pickup, notify next window | Race admin and rider at cutoff |
+| Failed delivery, wrong PIN or damage | Medium/high | Authenticated shop handover, PIN limits and custody record | Return to shop or supervised transfer | Replay PIN and failed delivery |
+| COD nonpayment, duplicate confirmation | High/high | Outstanding cap, due date, shop-only receipt and unique event | Freeze new COD as configured; investigate, preserve prepaid | Race claims at balance limit and confirm twice |
+| Fake direct UPI or swapped shop QR | Medium/high | Verified recipient, step-up on QR change, manual bank check | Freeze QR, investigate, contact customer | Screenshot-only claim stays pending |
+| Slot collision, extra charge or unsafe job | Medium/high | Atomic block claims, approval of amount, minimum role checks | Reschedule, dispute or pause visit | Overlap, failed move and changed fee |
+| Coupon exhaustion or expiry bypass | Medium/high | Transactional counters and live entitlement check | Disable coupon prospectively, audit correction | Final-use race, end instant, wrong role/cohort/zone |
+| OTP abuse, role escalation or exposed evidence | Medium/high | Throttling, MFA, ownership checks, private signed uploads | Revoke, quarantine and audit | Cross-owner matrix, expired URL and compromised session |
+| Promotion fails to convert | High/high | Show post-promo price before signup, track paid renewals | Adjust pricing or extend access deliberately | Cohort retention interviews and receipts |
+| Credit exhaustion, restore failure or DB limits | Medium/high | Budgets, bounded pools, capped media and tested backups | Restore/reconcile on separate cluster, resize after approval | Load test, restore and cost sensitivity |
+| Rider injury, legal exposure or refused returns | Medium/high | Category restrictions, permits/insurance review and clear complaint process | Pause unsafe activity, document incident | Tabletop failed handover and grievance |
+| Missed expiry reminders | Medium/medium | Calculate state independently of notification; dedupe reminders | Dashboard banner and admin replay | Disable scheduler across grace boundary |

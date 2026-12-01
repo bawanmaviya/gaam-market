@@ -8,7 +8,7 @@ Allowed status values are Not started, In progress, Blocked, Awaiting approval, 
 | Lifecycle verification | Exact official stages and per-stage requirements | Organizer program page reviewed | Detailed rules | [Requirements](COMPETITION_REQUIREMENTS.md) | Pending | Blocked |
 | Product discovery | Problem, users, feasibility and MVP | Complete brief and discovery hypotheses | Field validation | [Problem statement](../product/PROBLEM_STATEMENT.md) | — | In progress |
 | Requirements analysis (provisional) | Requirements and MVP acceptance criteria | Scope and acceptance criteria | Participant review | [Requirements](../product/PRODUCT_REQUIREMENTS.md) | — | Awaiting approval |
-| Planning and architecture (provisional) | System design and ADRs | Architecture and four proposed ADRs | Participant review | [Architecture](../architecture/SYSTEM_ARCHITECTURE.md) | — | Awaiting approval |
+| Planning and architecture (provisional) | System design and ADRs | PLAN-002 revised architecture and ADRs 005–008 | Participant review | [Architecture](../architecture/SYSTEM_ARCHITECTURE.md) | — | Awaiting approval |
 | Implementation (provisional) | Working core workflows | — | Agreed build plan | [Task tracker](../engineering/TASK_TRACKER.md) | — | Not started |
 | Testing (provisional) | Executed product checks | — | Implemented workflows | [Test strategy](../testing/TEST_STRATEGY.md) | — | Not started |
 | Review and improvement (provisional) | Reviewed changes and fixes | — | Implemented workflows | [Code review](../engineering/CODE_REVIEW.md) | — | Not started |

@@ -1,15 +1,14 @@
-# Proposed one-month scope
+# Proposed pilot scope
 
-| Area | P0 — required for the demo | P1 — after P0 checks pass | P2 — after competition | P3 — expansion |
-|---|---|---|---|---|
-| Access | Phone OTP, four role choices, five working dashboards, private admin with MFA, approval by role, active membership check | Self-service add/switch second approved role | Email login and recovery options | Delegated organization teams |
-| Location and discovery | Configured hierarchy, serviceable zone and PIN, manual address/landmark, scoped search across products, shops and services, dynamic categories | Alias search across scripts, optional GPS | Broader zone editor and ranking | Multi-district discovery |
-| Shops and stock | Shareable basic storefront, hours, image, product price, unit, archive, one SKU per sellable pack, merchant confirms entire basket | Counted inventory, richer variants, branding, richer shop search | Partial fills and consented substitutions | Supplier integrations |
-| Checkout | One shop per checkout, price snapshot, itemized total, rejection/cancel and history | Customer pickup | Multi-shop payment, split delivery/refunds, bulky-item quotations | Cross-region fulfilment |
-| Scheduled delivery | One corridor, configured days/cutoff, dated trips, known pickup stops, capacity, manual dispatch, backup, pickup/drop proof and delay notice | Partner schedule editor and collection-point trial | Dedicated/shop-managed routes, multiple stops, optimized grouping | Live GPS and algorithmic routing |
-| Services | Approved individual, fixed-price listing/slot, direct booking, arrival/start, completion, customer confirmation, one review | Private request for quote with versioned acceptance, reschedule | Public job board, teams, hourly/daily/visit/per-unit terms, portfolios | Regional service businesses |
-| Money | Controlled COD, service cash after completion, cash acknowledgements, ledger and manual reconciliation, dispute and reversal | Razorpay sandbox only, basic earnings views | Verified online UPI/cards, automated refunds and settlement, configurable fees | Subscriptions and promoted listings |
-| Trust and operations | Admin review, categories/zones/trips, actual counts, report case, moderation, restricted categories, in-app events | Reviews of shops/products/partners, sales reports | Rich analytics, evidence uploads, SMS/email/push/WhatsApp | Full chat and AI recommendations |
-| Experience | Gujarati/Hindi/English core journeys, small screens, browser access, accessible failure states | Install manifest and public offline shell | Broader offline browsing | Native apps |
+| Priority | Deliverable | Exit condition |
+|---|---|---|
+| P0 foundation | Phone sign-in, five role homes, admin verification, locations/categories, translations and access controls | Approved commercial user can transact only for their own shop, route or service. |
+| P0 commerce | Basic storefront, images, simple availability, optional quantities, one-shop order, ordinary packaging, reference number and consent to changed prices | Customer can buy from two shops through two separate orders. |
+| P0 delivery and money | Configured route, windows, fee and payout, rider claim/admin assignment, size limits, pickup acknowledgement, drop PIN, direct payment or COD, individual shop confirmation and overdue reporting | One rider can complete multiple shop orders and reconcile each with its own shop. |
+| P0 services | Provider-set prices, direct request, dated availability, reschedule, agreed amount, customer completion and review | One accepted provider slot and one customer-authorized completion. |
+| P0 access and operations | Fixed role subscriptions, manual renewals, global/targeted promotions, trials, coupon controls, grace, notifications and audit | Expiry blocks new business while accepted work, cash recovery and renewal remain accessible. |
+| P1 once gates pass | Product alternatives with explicit versioned approval, richer variants, grouped rider repayments, optional portfolio attachments, PWA manifest and SES reminders | Drop first when time contracts. Before substitutions ship, reject and invite reorder. |
+| P2 | Nearby work posts, interest and customer selection, multi-shop checkout, paid subscription gateway renewal with consent, optional CloudFront | Require observed demand or operational bottleneck. |
+| Outside pilot | Warehouse/packing systems, scanning, surge, automated logistics, commissions, escrow, wallets, split payments, complex bidding and recurring autocharges | Excluded from proposed build. |
 
-An unavailable item rejects the whole basket in P0. The customer can edit and reorder. A fixed-price service excludes extra work until a new agreement. The MVP demonstrates cash workflows with clearly labelled synthetic participants and transactions. Public launch, real cash pilot and actual commission rules require separate approval.
+For later work posts capture category, location, description, date/duration, number of workers and wage/budget. Limit interest to eligible workers, hide precise addresses until selection and cap selections atomically at headcount. No bid auction.

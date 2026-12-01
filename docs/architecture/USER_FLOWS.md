@@ -1,65 +1,28 @@
-# Journeys and lifecycle transitions
+# Participant journeys
 
-1. **Customer.** Choose buying/booking, verify phone, choose language, village and landmark. Login opens customer home. Search by shop/product or provider. Confirm one shop basket, price and window, track acceptance and share the drop code at receipt. For services choose a fixed-price listing and time, confirm completed work and cash, then review. If a price changes, a shop declines or a worker misses the visit, the customer can revise, cancel or open a case.
-2. **Shop owner.** Choose selling, verify phone, provide name, shop/category, address, photos, hours and coverage. Capture applicable licence/GST verification privately and defer bank details until needed. Pending login shows application status. Approval opens Orders. Review new basket against shelf, accept or reject with reason, pack and mark ready. Give assigned rider pickup proof at physical handover. Missed preparation deadline opens a rebooking decision.
-3. **Delivery partner.** Choose delivery, verify phone, enter home/work locations, regular route and times, vehicle, capacity and applicable identity/licence verification. Approval opens Trips. Accept or decline offer, inspect stops, confirm each package and complete each drop using recipient proof. Record cash at handover and compare shift balance with admin receipt. Report absence, refusal or damage with custody retained until documented return. Decline before custody permits backup assignment.
-4. **Service provider.** Choose offering services, verify phone, give identity, service area, skills, languages, experience, pricing and availability. After approval, login opens Jobs. Publish fixed-scope listings, accept/reject slot, record arrival/start/completion, then wait for customer confirmation and cash acknowledgement. On scope change stop and request agreement. On overlap offer another slot through a new request.
-5. **Super Admin.** Provision privately, enroll second factor and log in to Operations. Review commercial applications and restrict approvals to each role, maintain categories/zone/trips, monitor open work, assign backup, acknowledge cash handover and resolve cases. State corrections require documented evidence and compensating entries. Failed verification leaves a reason visible to applicant and allows resubmission.
+**Customer.** Choose Buy products or book services, verify phone, select locality/landmark. Login opens customer home. Choose a shop, review item total, fixed fee, payment method and next eligible window. Orders after cutoff move to the next open window. Until shop and rider confirm, show availability pending. Follow notices and give delivery PIN only at receipt. History provides review or support. Customers may place separate orders from several shops.
 
-Commercial membership lifecycle is incomplete → pending → approved or rejected. Rejected applicants may edit and resubmit. Admin can suspend approved membership and review reinstatement. Losing one role cannot elevate or suspend another automatically.
+**Shop.** Choose selling, verify phone, complete shop/identity and applicable licensing, wait for admin approval, then enter the shop dashboard. Publish products under eligible commercial access, receive order notification, confirm availability, accept or decline. A combined accept-and-ready command records both events. Use ordinary packaging marked by order reference if helpful. Confirm handover in the shop's authenticated view against assigned rider and reference. A rider cannot self-attest shop release. Confirm actual payments in the shop payment view.
 
-### Shop order
+**Rider.** Choose delivery, verify route/vehicle and availability. Login opens open orders for route/date with package sizes. Claim one or more or receive admin assignment. Only assigned riders see precise addresses. Confirm collection with shop, start trip, deliver with a rate-limited single-use customer PIN distinct from login, report cash and shop payments. Unavailable before pickup releases a claim. After pickup record custody, return or supervised transfer before reassignment. Oversize/failed drops go to support and customer-agreed rebooking.
 
 ```mermaid
 stateDiagram-v2
- [*] --> Requested
- Requested --> Rejected: shop declines
- Requested --> Cancelled: customer cancels or cutoff expires
- Requested --> Accepted: shop confirms basket
- Accepted --> Preparing: shop starts
- Preparing --> Ready: shop seals parcel
- Ready --> Fulfilled: delivery proof recorded
- Ready --> Exception: failed or returned parcel
- Exception --> Ready: admin and customer reschedule
- Exception --> Cancelled: return confirmed
+ [*] --> Placed
+ Placed --> Accepted: shop
+ Placed --> Cancelled: reject or withdraw
+ Accepted --> Ready: shop
+ Ready --> PickedUp: assigned rider and shop acknowledgement
+ PickedUp --> OutForDelivery: rider
+ OutForDelivery --> Delivered: valid customer PIN
+ Accepted --> Cancelled: authorized cancellation
+ Ready --> Cancelled: release reservation
 ```
 
-The parent order reflects its suborders. For P0 one fulfilled suborder completes it. After acceptance, cancellation is a case for the shop/admin to reconcile physical custody and inventory.
+**Cash and direct UPI.** Customer can pay product price to the shop's authenticated UPI destination. Shop checks its own bank receipt and confirms manually before pickup. Customer pays the rider the shown delivery fee at drop. UPI QR changes require owner reauthentication, admin review and audit. Customer screenshots or references are supporting evidence only. With COD, ₹500 products + ₹40 fee yields ₹540 collected, ₹40 rider earnings and ₹500 owed to the shop under the proposed equal-fee pilot rule. Payment source and confirmation actor appear on each receipt.
 
-### Parcel
+COD flow: payment pending → cash collected at confirmed delivery → settlement pending → rider reports cash or UPI transfer → shop confirms receipt. Show overdue from configured dueAt until confirmed, including a previously reported payment. Keep disputed status and event history; exclude disputed orders from confirmed totals. Order record stores shop, rider, reference, principal, fee, payout, collected amount, amount owed, due date, status, method, transfer reference, shop confirmation actor and timestamp. Prefer one UPI transfer per order; next-day cash with shop acknowledgement is an alternative. Later a single grouped transfer must allocate exact amounts to explicit outstanding orders of the same shop/rider. Underpayment stays outstanding and opens a case. Notify shop on report, rider on confirmation. Block additional COD when the configurable exposure limit or overdue policy triggers. Prepaid orders remain eligible. Admin investigates discrepancies; confirmation belongs to the receiving shop.
 
-```mermaid
-stateDiagram-v2
- [*] --> Queued
- Queued --> Assigned: dispatcher and rider confirm trip
- Assigned --> Queued: pre-pickup reassignment
- Assigned --> Collected: rider presents shop proof
- Collected --> InTransit: rider departs
- InTransit --> Delivered: customer code and COD receipt
- InTransit --> Failed: rider records reason
- Failed --> Returned: shop acknowledges return
-```
+**Provider.** Choose offering services, verify phone/identity, enter skills, location, language, photos and availability. Approved provider login opens jobs. List fixed, hourly, daily, visiting, starting or on-request pricing. Customer sends description, location, preferred time and optional photo. Provider accepts/rejects, customer confirms final terms or price change, and the agreed amount is versioned. Requested → accepted → in progress → completed by customer confirmation. Rejection/withdrawal → cancelled. Agree reschedules atomically; no confirmed overlap. Customer pays provider directly and may review once. Disputes open support cases. No platform deduction.
 
-Codes are separate from login OTPs, purpose-bound to parcel, recipient and attempt, hashed with short expiry, attempt-limited and single-use. On lost connectivity retain pending status and refetch. Failed proof triggers controlled support review. Rebooking creates a new attempt after custody is resolved.
-
-### Service booking
-
-```mermaid
-stateDiagram-v2
- [*] --> Requested
- Requested --> Confirmed: provider accepts available slot
- Requested --> Rejected: provider declines
- Requested --> Cancelled: customer withdraws
- Confirmed --> Cancelled: authorized cancellation
- Confirmed --> Arrived: provider arrives
- Arrived --> Active: provider starts
- Active --> AwaitingCustomer: provider completes
- AwaitingCustomer --> ConfirmedWork: customer confirms
- ConfirmedWork --> Closed: cash acknowledged
- Confirmed --> Disputed: no-show
- AwaitingCustomer --> Disputed: customer contests
- Disputed --> Cancelled: admin resolves
- Disputed --> ConfirmedWork: agreed resolution
-```
-
-Rescheduling releases the prior slot only after the replacement is accepted atomically. P0 may cancel and explicitly rebook instead. The customer can review a closed booking once.
+**Super Admin.** Private provisioning, MFA, operations dashboard. Verify commercial roles, manage locations/categories and routes, reassign eligible orders, inspect overdue COD and support cases. Manage prices, role access, campaigns, coupons and manual renewal receipts with audit. Each other role sees only its own notices, profile and authorized business history.

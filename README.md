@@ -10,3 +10,5 @@ Documentation scaffold for an individual GeeksforGeeks × OpenAI Build with Code
 ## Final README checklist
 
 Add the approved project name and summary, problem and target users, solution and originality, features and screenshots, architecture and stack, installation and environment setup, database setup, tests, deployment and live URL, safe demo access if applicable, lifecycle coverage, Codex usage, known limitations, roadmap and approved licence.
+
+The current human-led revision is PLAN-002. Review [subscription access](docs/product/SUBSCRIPTIONS.md), the [cost scenarios](docs/operations/INFRASTRUCTURE_COSTS.md) and [revision evidence](docs/evidence/stages/03-planning-and-architecture/PLAN-002.md).

@@ -1,17 +1,14 @@
-# Thirty-day delivery proposal
+# Revised 30-day roadmap
 
-Relative days assume one full-time developer and prompt access to OTP configuration and a language reviewer. Confirm days actually remaining, then shrink scope if needed. Week one proves access and checkout; week two proves delivery; week three completes services, cash and operator workflows; the remaining days protect release quality.
+Assumes one developer and thirty available days. Confirm deadline before dating milestones. Each phase ends with recorded commands, tests, commit and evidence. Use medium effort for standard CRUD, high for identity, money, access and races, low for copy; record actual settings separately.
 
-| Days and daily outputs | Depends on | Priority / complexity | Gate and evidence | Recommended Codex model / effort |
-|---|---|---|---|---|
-| 1 review scope; 2 dry-run route economics and OTP delivery; 3 agree pilot rules, security and schema | Participant approval before coding | P0 high | Record decisions, assumptions, actual device SMS result | gpt-6.2-astra high |
-| 4 scaffold CI, migrations and locales; 5 session and membership; 6 commercial approval and admin MFA; 7 five dashboards and access tests | Approved architecture and test account | P0 high | A1, cross-role tests and clean build | gpt-6.2-astra high |
-| 8 categories, coverage and shops; 9 catalogue and cart; 10 transactional checkout; 11 merchant states and history | Identity and zones | P0 medium/high | A2–A3, duplicate checkout evidence | Same model medium, high for transaction review |
-| 12 dated trips and limits; 13 dispatch/backup; 14 pickup/drop proof; 15 failed return and cash receipt | Ready parcels | P0 high | A4–A5, two-rider race and route demo | Same model high |
-| 16 service listings/slots; 17 acceptance and exclusion; 18 completion, review and dispute; 19 cash handover and reconciliation | Identity, zones, role policy | P0 high | A6–A7 with concurrent bookings and balanced journal | Same model high |
-| 20 admin counts and cases; 21 notices and three-language walkthrough | All three workflows | P0 medium | A8, walkthrough evidence and scope freeze | Same model medium |
-| 22 authorization/file review; 23 failure and concurrency suite; 24 accessibility, WebKit and slow-device checks; 25 fix defects/retest | Feature freeze | P0 high | A9–A10 and issue-to-fix evidence | Same model high for security, medium for UI |
-| 26 staging or local release rehearsal; 27 backup/restore, automated CI and rollback; 28 buffer for failed checks | Clean tests, deployment approval where applicable | P0 high | Runnable build, actual run logs and recovery record | Same model high |
-| 29 judge walkthrough, privacy/licence review and pack; 30 final verification and participant submission decision | Verified release | P0 medium | Working URL or runnable release, evidence links, checklist | Same model medium, low for editing |
+| Days | Daily deliverables | Dependencies and gate |
+|---|---|---|
+| 1–5 | 1 approve scope and exposure/fee policy; 2 OTP delivery and Atlas transaction spike; 3 app/CI and locale foundation; 4 sign-in and five role routes; 5 admin verification and locations | Approved architecture. A1, first security review and CI run. |
+| 6–10 | 6 shop onboarding; 7 products/images; 8 storefront/search; 9 one-shop cart and fixed quote; 10 checkout retry and shop readiness | Eligible users and zones. A2–A3. |
+| 11–16 | 11 route cutoff/window; 12 availability, claim and backup; 13 pickup/drop PIN; 14 direct shop UPI confirmation; 15 COD report/confirm; 16 overdue/cap tests | Orders. A4–A6, custody and cash review. |
+| 17–20 | 17 service profiles/pricing; 18 requests and slot claims; 19 price agreement/reschedule; 20 completion, review and support | Membership and coverage. A7 full journey. |
+| 21–24 | 21 plans and promotional grants; 22 grace and expiry gates on all new business; 23 manual renewal and extensions; 24 coupon limits, notices and admin controls | Implement central entitlement interface before enabling real acquisition. A8–A9 including concurrency. |
+| 25–30 | 25 cross-role and mobile QA; 26 translations, performance and fixes; 27 restore/rollback rehearsal and CI; 28 deployment if approved or local release; 29 buffer and evidence review; 30 final verification and participant submission decision | A1–A10, security and publication review. Retain evidence of actual outcomes. |
 
-Reconfirm available model/settings before each phase. If the window contracts, drop all P1 work and optional hosting before compressing tests. If OTP vendor activation slips, use documented isolated test identities for the competition and flag live SMS as unverified. Do not approve live onboarding on the basis of fixture success.
+Omit labour board, automatic billing, bulk remittances, PWA install and external notification channels first if time contracts. Keep in-app operational feedback in each workflow as it is built.

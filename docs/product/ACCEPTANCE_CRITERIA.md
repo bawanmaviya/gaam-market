@@ -1,16 +1,14 @@
-# Release checks
+# Pilot release gates
 
-Proposed release gates. Execute against the same release candidate and retain evidence IDs.
-
-| ID | Given / action | Required observable outcome |
-|---|---|---|
-| A1 Access | Register via each public card, log out and back in, switch an approved test membership, then suspend it | Only four public choices. Active approved role lands on its dashboard. Pending/rejected roles see status. Suspended session loses business access on its next request. |
-| A2 Discovery | Change zone, disable a shop, archive a product and search as a customer | Only active, approved, covered listings appear. Deep-link checkout repeats eligibility check. Manual address works with GPS denied. |
-| A3 Checkout | Submit a mixed shop basket, a changed-price basket and two simultaneous identical checkouts | Mixed basket is refused or explicitly split before payment. Changed total requires consent. One idempotency key produces one order and one receipt. |
-| A4 Preparation and batching | Merchant rejects, accepts then prepares, misses cutoff or offers an oversized parcel | Only ready eligible parcels enter the selected dated trip, total weight/volume stay in bounds, affected customers see revised windows or cancellation. |
-| A5 Delivery and cash | Two riders accept one slot, then replay pickup, drop and cash receipt | One assignee. Only assigned rider with valid proof advances custody. Exact collection is posted once. Failed drop stays outstanding for return. |
-| A6 Booking | Two customers request the same slot, provider accepts, customer confirms work and posts review twice | At most one confirmed job per provider/time. Only its customer can confirm and review once. Extra charges require separate consent. |
-| A7 Reconciliation | Compare ₹540 receipt, ₹475 seller, ₹30 rider and ₹35 remainder using example terms | Integer-paise entries balance. Duplicate handover has zero additional effect. Shortfall opens a case and remains outstanding. |
-| A8 Admin | Approve all three commercial roles, disable a zone, count actual pending work, resolve a complaint | Changes affect eligibility, admin counts match database queries and each privileged change records actor, reason and time. |
-| A9 Isolation and recovery | Change resource IDs and request stale transitions as another user. Retry after a network disconnect | No private data disclosed or mutated. Conflict gives current state and permits a safe retry. |
-| A10 Usability | Complete three journeys at 360px and desktop widths, in three locales, with keyboard and slow-network profile | No horizontal page scrolling, missing critical translations or unlabeled controls. Status survives refresh. No payment, address or private pages cached offline. |
+| ID | Action and measurable outcome |
+|---|---|
+| A1 | Four signup cards and five dashboard routes. Different owner cannot read address, mark pickup or confirm payment. Suspension takes effect on next command. |
+| A2 | Disabled location/category or expired commercial membership cannot receive new orders via search or direct URL. Shop/payment history stays accessible. |
+| A3 | Two checkout retries yield one order. New price requires consent. A second shop requires separate checkout, and an unavailable item can be rejected. |
+| A4 | At cutoff show next eligible date. Concurrent admin/rider claims yield one assignee with sufficient capacity; busy/oversized items receive no same-day promise. |
+| A5 | Normal shop handover and single-use PIN complete assigned order only once. Failed proof leaves order undelivered and cash unposted. |
+| A6 | ₹540 COD records ₹500 owed and ₹40 earnings under example route terms. Rider report leaves balance open; only shop confirmation clears it once. Overdue blocks new COD according to policy but permits prepaid. Direct shop payment never creates rider debt for product amount. |
+| A7 | Booking time collision permits at most one confirmation. Reschedule failure retains previous slot. A changed fee needs customer agreement; customer confirms work and reviews once. |
+| A8 | Both commercial roles get configured fixed fees regardless of transaction volume. Targeted promo activates without card; date, signup cohort, role and location boundaries hold. Grace expiry blocks new work but permits fulfilment, receipt, support and renewal. |
+| A9 | Two simultaneous redemptions for the last code use grant one benefit. Per-user limit applies across roles. Expired/disabled/wrong-location code fails. Replayed payment or admin extension cannot duplicate access. |
+| A10 | Complete shop, rider, provider and admin tasks on mobile and desktop in all three languages. Clear item price, fee and expected window, keyboard controls, 200% zoom, logged-in data excluded from offline cache. |

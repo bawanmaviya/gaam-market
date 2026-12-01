@@ -1,12 +1,5 @@
-# Verification plan
+# Revised verification strategy
 
-Trace every P0 release check to A1–A10. Use synthetic addresses, products and cash. Label fixtures in screenshots and keep test OTPs isolated from production. Record commit, environment, commands, observed outcomes and artifacts after execution.
+Map every release run to A1–A10. Unit-test calendar months, IST cutoff, promotion cohorts, grace, integer paise and displayed totals. Use a real MongoDB replica set for transaction tests. Race two claims, two coupon redemptions, two overlapping bookings and parallel COD acceptances near the cap. Inject retry after commit and inspect stored documents, notice count, receipt and outstanding balance.
 
-- Unit tests cover INR rounding and allocations, state/actor transitions, IST cutoff boundaries, capacity math, coverage and fixed-price service terms.
-- Database integration runs real migrations on empty and previous sample schema. Use independent database connections synchronized on the final slot, last stock unit, trip claim and checkout key. Verify both responses, committed row counts, ledger balance and rollback after injected failure.
-- API tests exercise every protected endpoint across owner, different owner, wrong role, pending and suspended role. Check session revocation, rate limits, validation, CSRF and upload access.
-- Browser tests cover all three workflows with separate sessions for the five roles, including rejection, failed drop, rescheduling, dispute and repeated submit after connectivity loss. Validate rendered operational counts against seeded database state.
-- Test Android-size Chromium and iPhone-size WebKit, one tablet and desktop. Check three locales, keyboard, screen reader, zoom and contrast. Measure first usable catalogue under throttled mobile network with 20 products. Proposed target under four seconds on documented profile; report device and traces.
-- Before release test restore, health/readiness endpoint, deployment rollback and secret filtering. Run lint, types, unit, integration, E2E and production build in CI. Escalate a failing money, security or core journey gate before submission.
-
-Application execution awaits implementation. Planning evidence consists of document checks only.
+Exercise REST ownership and state guards with different owners, roles, revoked users, expired access and invalid media. Run Playwright as five independent sessions on mobile Chromium/WebKit and desktop. Complete direct-shop and COD orders, a direct service request, manual renewal and a coupon extension in the three languages. Check slow network, lost response, invalid PIN, reschedule failure and safety case. Verify restore, secret filtering, CI build and rollback. Record actual commands and outcomes only after execution.

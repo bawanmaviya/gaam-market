@@ -1,38 +1,21 @@
-# Proposed relational design
+# MongoDB document model
 
-Use UUID keys, UTC instants, Asia/Kolkata for local trip calendars, integer paise, positive quantities and immutable address, item, charge and policy snapshots. Foreign keys restrict deletion of referenced business history. Archive listings and participants. P0 tables below can share one schema.
+Use one Atlas database. Persist INR integer paise and UTC instants; evaluate local dates in Asia/Kolkata. Validate document shapes, enums and bounded arrays at command and database boundaries. Never trust totals, principals or membership claims from the browser.
 
-```mermaid
-erDiagram
- USER ||--o{ MEMBERSHIP : holds
- MEMBERSHIP ||--o{ VERIFICATION : submits
- USER ||--o{ CUSTOMER_ORDER : places
- CUSTOMER_ORDER ||--|{ SHOP_ORDER : groups
- SHOP ||--o{ SHOP_ORDER : fulfils
- SHOP_ORDER ||--|{ ORDER_ITEM : contains
- SKU ||--o{ ORDER_ITEM : snapshots
- ROUTE ||--o{ TRIP : schedules
- TRIP ||--o{ PARCEL : carries
- SHOP_ORDER ||--o{ PARCEL : packs
- TRIP ||--o{ ASSIGNMENT : offers
- PROVIDER ||--o{ LISTING : offers
- LISTING ||--o{ BOOKING : receives
- USER ||--o{ BOOKING : requests
- PAYMENT ||--|{ LEDGER_LINE : posts
-```
-
-| Aggregate and ownership | Keys, columns and constraints |
+| Collection | Main keys and access patterns |
 |---|---|
-| Identity | user(id=auth subject, locale, active_membership_id), role(code), membership(user_id, role, status) unique per pair. Active role must belong to user. Keep permission map versioned in code. verification(membership_id, private_object_key, reviewer_id, outcome, reason, timestamps). Separate public and private fields. |
-| Location | place(id,parent_id,type,name,pin), zone(id,place_id,enabled), coverage(zone_id,shop_id or provider_id), address(user_id,zone_id,landmark,lines,optional coordinates). Seed country/state/district/taluka/settlement hierarchy. Multiple PINs via mapping when needed. |
-| Catalogue | shop(owner_membership_id,slug unique,category,hours,status), category(parent_id,kind,enabled,regulated), product(shop_id,category_id,archived,name,description,image), sku(product_id,shop_id,code,unit,package,price_paise,mrp_paise,tax,weight,volume,mode). Unique(shop_id,code). Optional inventory(sku_id,on_hand,reserved,version) checks 0 ≤ reserved ≤ on_hand. |
-| Shopping | cart(customer_id,shop_id), cart_item(cart_id,sku_id,qty), order(customer_id,idempotency_key,request_hash,total,address_snapshot), shop_order(order_id,shop_id,status,version), order_item(shop_order_id,sku_id,price/tax/discount snapshots,qty). Unique(customer_id,key). P0 enforces one shop. History rows record old/new state, actor, reason and event time. |
-| Dispatch | partner(membership_id,home,work), vehicle(partner_id,limits), schedule(route_id,weekday,local_times), route(origin,destination,zone), trip(route_id,date,cutoff,prep_deadline,window,weight_limit,volume_limit), parcel(shop_order_id,trip_id,dimensions,status), assignment(trip_id,partner_id,status), confirmation(parcel_id,kind,proof_digest,used_at). One active assignment per trip and one successful pickup/drop of each type per parcel. |
-| Services | provider(membership_id,skills,languages,experience), listing(provider_id,category_id,duration,price,scope), availability(provider_id,range), booking(customer_id,provider_id,listing_id,start,end,price_snapshot,state,version), booking_history. Use half-open ranges and PostgreSQL exclusion on provider and overlapping accepted/active interval. Validate availability including travel buffer. |
-| Finance | payment(id,order_id or booking_id exactly one,amount,method,state,external_ref), journal(event_key unique,policy_snapshot), ledger_line(journal_id,account,side,paise), cod_receipt(parcel_id unique,partner_id,amount), cash_handover(partner_id,admin_id,receipt_key unique,amount). Reversal references original journal. Never edit a posted amount. |
-| Operations | notification(user_id,membership_id,event_key,kind,read_at) unique recipient/event, review(booking_id unique,author,rating,moderation), case(subject,reporter,owner,state,resolution), audit(actor,action,target,reason,time). Public reviews exclude addresses and contact details. |
-| Later extensions | Variant attributes, carts spanning shops, delivery groups, versioned quote + lines, refund(provider_reference unique), commission_rule(effective interval), settlement + allocations, teams, review links for other completed transaction types and permissions tables where customization becomes necessary. |
+| users, memberships | Unique verified phone/subject, locale, addresses, activeRole. Unique (userId,role), status, scoped permissions, verification outcome and private evidence keys. |
+| shops, products, providers, listings | Unique shop slug, owner membership, location, coverage, category, hours, public media and verified payment destination. Products by shop/category/availability with price, SKU, unit, optional quantity and variants. Provider pricing basis and languages; listings by provider/coverage/category. |
+| places, categories, routes | Hierarchy and enabled zones/categories, route origin/destination, recurring days, cutoff, pickup/drop window, fee and payout, vehicle and size limits. Effective versions. |
+| riderDays | Unique (riderId,routeId,localDate), available, package count/size remaining. Rider exposure summary per rider for COD reservations and outstanding principal. |
+| orders | One order per shop with reference unique, customer/shop, bounded item snapshot, address, fixed route quote, dated window, rider assignment, state/version, pickup and drop proof, product payment method/status and embedded COD record. Unique (customerId,checkoutKey), request hash. Index (routeId,date,state), (riderId,date,state), (shopId,COD.status,dueAt) and (customerId,createdAt). |
+| bookings, slotClaims | Customer/provider/listing, request text, location, agreed fee/version, time span and state. Unique (customerId,requestKey). Unique (providerId,slotStart) for each occupied discrete slot. Atomic reschedule replaces all blocks or preserves original. |
+| plans, campaigns, accessGrants, renewals | Effective prices/terms by role. Targeted promotion eligibility and billing-after flag. Grants by membership/start/end/source. Renewals unique per confirmed receipt ID, snapshot amount and term. |
+| coupons, couponUses, userCouponCounts | Unique normalized code, limits, active dates and benefit. Unique (couponId,userId,operationId); per-user atomic count unique on (couponId,userId). |
+| events, notices, reviews, cases | Events unique by subject/command key, previous/new state and actor. Notice unique recipient/event. One review per completed subject and customer. Store unbounded histories separately. Index open cases and inbox by owner/time. |
 
-Index catalogue by shop/category/archive, coverage by zone, orders by shop/status/time and customer/time, trips by route/date, bookings by provider/start and customer/start, inbox by recipient/unread/time. Verify plans against pilot-sized fixtures. Forbid overlapping policy versions.
+**Transactions and races.** Checkout revalidates the shop, commercial access, session, availability, route and server totals. Insert once by key/hash. On replay return existing order; changed payload conflicts. For counted stock conditionally decrement available units in the same transaction, return once on cancellation. A readiness command compares state and version. A single order claim filters unassigned/ready and eligible route. In the same transaction reserve rider-day capacity and COD exposure under guarded counters. Admin assignment uses exactly that operation. Both contenders cannot win. Cancellation/reassignment release reservations once before pickup. Optional future group-checkout ID can reference independent orders.
 
-**Atomic boundaries.** Lock checkout/cart, validate price, coverage and cutoff, persist order/lines/key/history/notification together. Same key and payload returns original response, changed payload conflicts. Counted stock uses conditional reservation and releases once on cancellation. Confirmation-mode seller commits all lines or declines. Lock trip before checking sum of active parcel weights, volume and count, reserve and insert in one transaction. Claim assignment with conditional update and uniqueness. Lock booking on acceptance, enforce time exclusion in DB. Post delivery proof, COD receipt, balanced journal, history and notification together. Failed commit consumes neither code nor cash receipt. Enforce balanced debits/credits before finalizing each journal.
+Use a shared membership write/version when accepting new work concurrently with suspension or entitlement changes. For specified appointments align starts and durations to configurable blocks including travel buffer; claim every block in one transaction. For flexible work agree a time before confirming. Two unconstrained reads of availability would allow overlapping bookings.
+
+Drop confirmation consumes a purpose-bound hashed PIN, posts collected amount and updates the embedded outstanding record and rider exposure together. A shop confirmation conditionally changes reported → confirmed, decrements exposure once and records an immutable event and notice. Never use a read-then-sum of outstanding orders to authorize another COD claim. Reconcile counters against orders after restore. Coupon redemption writes conditional total counter, per-user counter, unique operation and grant/renewal in one transaction. Retry transient transaction failures with the same key; external SMS/email runs outside the transaction. [MongoDB atomicity](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/)

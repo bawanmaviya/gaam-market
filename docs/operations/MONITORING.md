@@ -1,3 +1,3 @@
-# Pilot operations signals
+# Operator signals
 
-Monitor error rate, OTP delivery failures, unconfirmed baskets approaching cutoff, unassigned trips, overdue parcels, booking conflicts, open discrepancies and unmatched cash handovers. Alert the operator for any unbalanced journal or capacity violation. Use anonymous request IDs in logs. The operations queue should link an actionable case and current owner for each unresolved exception.
+Monitor overdue rider-to-shop payments, missed windows, stalled orders, failed OTP, open disputes, expiry and renewal failures, coupon conflicts, slow queries, connection counts and media/OTP spend. Route actionable exceptions to the admin queue with a subject reference. Use anonymous request IDs and exclude customer addresses and proof codes from logs.

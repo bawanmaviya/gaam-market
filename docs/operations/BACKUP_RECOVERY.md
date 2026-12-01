@@ -1,3 +1,3 @@
-# Recovery proposal
+# Restore and reconciliation
 
-Before a real pilot, agree recovery objectives with the owner. Proposed starting targets: lose at most 24 hours of data and restore within four hours. Back up database and private objects separately with restricted keys. Rehearse restore into an isolated environment and compare order history, custody and COD journals to retained receipts before reopening writes. Reconcile physical cash manually for any restored interval.
+Select a tier with verified backup retention for real business. Flex provides daily snapshots; choose a stricter tier if losing up to a day is unacceptable. Back up media/version metadata independently. Test restore into an isolated database, compare orders and shop confirmations with actual receipts, reconcile rider exposure, redemption counts, grants and occupied slots before enabling writes. Proposed recovery target four hours pending owner review.
