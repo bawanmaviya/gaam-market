@@ -27,3 +27,7 @@ The participant reached role selection after live Google consent. Atlas confirme
 Participant authorized adding the two demo locations. Insert-only upserts added Gadha (village) and Himatnagar (city) to gaam_market_dev. Both active demo entries were read back and both labelled options were verified in the rendered customer signup form. Account completion and returning Google sign-in remain pending.
 
 Participant confirmed a returning Google sign-in led directly to the selected role dashboard. Atlas aggregate showed Google-linked, email-verified users with active application sessions. Existing password-account linking remains a distinct unverified live scenario. Prepared owner-scoped S3 photo upload, read and deletion, progress display, validation and IAM setup. Eight local unit tests passed, including three image-validation checks; type checking and lint passed. Real S3 requests and cleanup await development bucket configuration.
+
+Participant requested a single online integration-test environment with real providers. Hosted verification moves ahead of localhost S3 testing; retain the S3 permission policy and switch the intended application identity to Vercel OIDC. Hosted provider results remain pending.
+
+2026-12-11: Participant explicitly requested a new public GitHub repository. Prepared the hosted development workflow and reviewed all seven existing commits for private environment paths, dependency folders and common credential patterns. Only the safe .env.example template is tracked.
