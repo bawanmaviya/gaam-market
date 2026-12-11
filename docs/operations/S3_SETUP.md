@@ -24,3 +24,5 @@ The app lists each owner's files using MongoDB metadata, so it does not need buc
 ### Hosted staging
 
 Use the Vercel team issuer and its default team audience. In AWS IAM, configure a web identity role with exact audience and subject conditions for the team, project and deployment environment. Attach the object-prefix policy above. Set AWS_ROLE_ARN, AWS_S3_BUCKET and the bucket's AWS_REGION for the stable staging site's Production target. The server uses the Vercel OIDC credential provider for temporary AWS credentials. Verify upload, owner read, cross-account denial and deletion through the staging app.
+
+For staging with an existing bucket-scoped application access key, set S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY as Sensitive variables on Vercel. Temporary credentials also require S3_SESSION_TOKEN. Set AWS_S3_BUCKET to the bucket name and S3_REGION to its actual region. Explicit S3 credentials take priority over OIDC. The AWS console URL is for operators. Photo operations use signed server-side SDK requests with the existing owner checks.

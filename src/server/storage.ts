@@ -3,18 +3,31 @@ import {env} from "./environment";
 import {awsCredentialsProvider} from "@vercel/oidc-aws-credentials-provider";
 
 let client:S3Client|undefined;
-export function storageConfigured(){
+function storageSettings(){
   const e = env();
-  return Boolean(e.AWS_REGION && e.AWS_S3_BUCKET && (!process.env.VERCEL || e.AWS_ROLE_ARN));
+  const region = e.S3_REGION ?? e.AWS_REGION;
+  if (!region || !e.AWS_S3_BUCKET) return null;
+  const base = {region, bucket: e.AWS_S3_BUCKET};
+  if (e.S3_ACCESS_KEY_ID || e.S3_SECRET_ACCESS_KEY || e.S3_SESSION_TOKEN) {
+    if (!e.S3_ACCESS_KEY_ID || !e.S3_SECRET_ACCESS_KEY) return null;
+    return {...base, credentials: {
+      accessKeyId: e.S3_ACCESS_KEY_ID,
+      secretAccessKey: e.S3_SECRET_ACCESS_KEY,
+      sessionToken: e.S3_SESSION_TOKEN,
+    }};
+  }
+  if (!process.env.VERCEL) return {...base, credentials: undefined};
+  if (!e.AWS_ROLE_ARN) return null;
+  return {...base, credentials: awsCredentialsProvider({roleArn: e.AWS_ROLE_ARN})};
+}
+export function storageConfigured(){
+  return Boolean(storageSettings());
 }
 function target(){
-  const {AWS_REGION:region,AWS_S3_BUCKET:bucket,AWS_ROLE_ARN:roleArn}=env();
-  if(!region||!bucket)throw new Error("S3 configuration required.");
-  if (process.env.VERCEL && !roleArn) throw new Error("Hosted S3 requires an IAM role.");
-  client ??= new S3Client({
-    region,
-    credentials: process.env.VERCEL && roleArn ? awsCredentialsProvider({roleArn}) : undefined,
-  });
+  const settings = storageSettings();
+  if (!settings) throw new Error("S3 configuration required.");
+  const {region, bucket, credentials} = settings;
+  client ??= new S3Client({region, credentials});
   return {client,bucket};
 }
 export async function putImage(key:string,body:Buffer){
