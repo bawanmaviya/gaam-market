@@ -20,3 +20,7 @@ Use a dedicated general-purpose development bucket in Asia Pacific (Mumbai), ap-
 ```
 
 The app lists each owner's files using MongoDB metadata, so it does not need bucket listing or account-wide S3 permissions. Keep lifecycle rules for unfinished multipart uploads if those are introduced later. Ordinary single-part image uploads need no multipart cleanup rule.
+
+### Hosted staging
+
+Use the Vercel team issuer and its default team audience. In AWS IAM, configure a web identity role with exact audience and subject conditions for the team, project and deployment environment. Attach the object-prefix policy above. Set AWS_ROLE_ARN, AWS_S3_BUCKET and the bucket's AWS_REGION for the stable staging site's Production target. The server uses the Vercel OIDC credential provider for temporary AWS credentials. Verify upload, owner read, cross-account denial and deletion through the staging app.

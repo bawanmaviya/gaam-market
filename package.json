@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1182.0",
+    "@vercel/oidc-aws-credentials-provider": "^4.0.0",
     "jose": "^6.2.19",
     "lucide-react": "^0.577.0",
     "mongodb": "^7.0.0",

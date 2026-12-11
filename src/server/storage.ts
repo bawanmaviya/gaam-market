@@ -1,12 +1,20 @@
 import {S3Client,PutObjectCommand,GetObjectCommand,DeleteObjectCommand} from "@aws-sdk/client-s3";
 import {env} from "./environment";
+import {awsCredentialsProvider} from "@vercel/oidc-aws-credentials-provider";
 
 let client:S3Client|undefined;
-export function storageConfigured(){const e=env();return Boolean(e.AWS_REGION && e.AWS_S3_BUCKET);}
+export function storageConfigured(){
+  const e = env();
+  return Boolean(e.AWS_REGION && e.AWS_S3_BUCKET && (!process.env.VERCEL || e.AWS_ROLE_ARN));
+}
 function target(){
-  const {AWS_REGION:region,AWS_S3_BUCKET:bucket}=env();
+  const {AWS_REGION:region,AWS_S3_BUCKET:bucket,AWS_ROLE_ARN:roleArn}=env();
   if(!region||!bucket)throw new Error("S3 configuration required.");
-  client??=new S3Client({region});
+  if (process.env.VERCEL && !roleArn) throw new Error("Hosted S3 requires an IAM role.");
+  client ??= new S3Client({
+    region,
+    credentials: process.env.VERCEL && roleArn ? awsCredentialsProvider({roleArn}) : undefined,
+  });
   return {client,bucket};
 }
 export async function putImage(key:string,body:Buffer){

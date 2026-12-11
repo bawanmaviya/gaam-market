@@ -31,3 +31,5 @@ Participant confirmed a returning Google sign-in led directly to the selected ro
 Participant requested a single online integration-test environment with real providers. Hosted verification moves ahead of localhost S3 testing; retain the S3 permission policy and switch the intended application identity to Vercel OIDC. Hosted provider results remain pending.
 
 2026-12-11: Participant explicitly requested a new public GitHub repository. Prepared the hosted development workflow and reviewed all seven existing commits for private environment paths, dependency folders and common credential patterns. Only the safe .env.example template is tracked.
+
+Hosted S3 checkpoint, 2026-12-11. Codex wired the existing storage client to Vercel's AWS OIDC credential provider and documented the role configuration. Lint, nine unit tests and the production build including TypeScript passed. No live S3 operation was verified in this checkpoint. AWS IAM provider and role configuration require participant confirmation. Actual model and effort: Not automatically available. Requires participant confirmation.
