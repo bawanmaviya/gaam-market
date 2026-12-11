@@ -11,3 +11,7 @@ BUILD-001, 2026-12-01. The participant approved Phase 1. Codex implemented the f
 ### Stable staging database configuration
 
 The participant reported creating the dedicated Atlas user. Codex updated server configuration, the environment example and a unit test so the stable Vercel Production target can explicitly select the staging database. Lint and type checking passed. All nine unit tests passed. Hosted Atlas connectivity remains unverified. Actual model and effort: Not automatically available. Requires participant confirmation.
+
+### Staging registration locations
+
+The participant reached customer onboarding with Google and reported an empty location selector. Codex reused the local demo location definitions during staging database initialization. Insert-only updates preserve existing records, including disabled locations. Type checking, lint and nine unit tests passed.

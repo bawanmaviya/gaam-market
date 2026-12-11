@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
-import { database, placeKey } from "../src/server/mongo";
+import { database, seedDemoLocations } from "../src/server/mongo";
 import { env } from "../src/server/environment";
 import { passwordHash } from "../src/lib/password";
 import { newSecret } from "./totp";
@@ -17,28 +17,7 @@ async function main() {
   const operatorFile = config.MONGODB_DB === "gaam_market_test" ? ".local/admin-test.json" : ".local/admin.json";
   const { db, locations, users } = await database(),
     now = new Date();
-  for (const [name, kind, pin] of [
-    ["Gadha", "Village", "383001"],
-    ["Himatnagar", "City", "383001"],
-  ] as const) {
-    const p = {
-      state: "Gujarat",
-      district: "Sabarkantha",
-      taluka: "Himatnagar",
-      name,
-      kind,
-      pin,
-      active: true,
-      demo: true,
-      createdAt: now,
-      updatedAt: now,
-    };
-    await locations.updateOne(
-      { key: placeKey(p) },
-      { $setOnInsert: { ...p, key: placeKey(p) } },
-      { upsert: true },
-    );
-  }
+  await seedDemoLocations(locations, now);
   await db
     .collection("settings")
     .updateOne(

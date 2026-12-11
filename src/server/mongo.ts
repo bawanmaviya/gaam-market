@@ -1,4 +1,4 @@
-import { MongoClient, ObjectId } from "mongodb";
+import { type Collection, MongoClient, ObjectId } from "mongodb";
 import { env } from "./environment";
 import type { Role, Status } from "../lib/domain";
 export type Review = {
@@ -44,6 +44,31 @@ export const placeKey = (
   [p.state, p.district, p.taluka, p.kind, p.name]
     .map((x) => x.trim().toLowerCase())
     .join("|");
+export async function seedDemoLocations(locations: Collection<Place>, now = new Date()) {
+  for (const [name, kind, pin] of [
+    ["Gadha", "Village", "383001"],
+    ["Himatnagar", "City", "383001"],
+  ] as const) {
+    const p = {
+      state: "Gujarat",
+      district: "Sabarkantha",
+      taluka: "Himatnagar",
+      name,
+      kind,
+      pin,
+      active: true,
+      demo: true,
+      createdAt: now,
+      updatedAt: now,
+    };
+    await locations.updateOne(
+      { key: placeKey(p) },
+      { $setOnInsert: { ...p, key: placeKey(p) } },
+      { upsert: true },
+    );
+  }
+}
+
 async function connect() {
   const c = env();
   const client = new MongoClient(c.MONGODB_URI, {
@@ -77,6 +102,9 @@ async function connect() {
       limits.createIndex({ key: 1 }, { unique: true }),
       limits.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
     ]);
+    if (c.APP_DATA_ENV === "staging" && c.MONGODB_DB === "gaam_market_preview") {
+      await seedDemoLocations(locations);
+    }
     return { db, users, locations, sessions, limits };
   } catch (e) {
     await client.close();
