@@ -10,4 +10,10 @@ test("hosted production requires its own cloud database and HTTPS",()=>{
  assert.doesNotThrow(()=>env({...cloud, VERCEL:"1", VERCEL_ENV:"production", MONGODB_DB:"gaam_market_prod"}));
  assert.throws(()=>env({...local,VERCEL:"1",VERCEL_ENV:"production"}));
 });
+test("the stable staging deployment requires the preview database", () => {
+  const hosted = { ...cloud, VERCEL: "1", VERCEL_ENV: "production", MONGODB_DB: "gaam_market_preview" };
+  assert.throws(() => env(hosted));
+  assert.doesNotThrow(() => env({ ...hosted, APP_DATA_ENV: "staging" }));
+  assert.throws(() => env({ ...hosted, APP_DATA_ENV: "staging", MONGODB_DB: "gaam_market_prod" }));
+});
 test("configuration errors omit private values",()=>assert.throws(()=>env({...local,MONGODB_URI:"invalid-private-value"}),e=>e instanceof Error && e.message.includes("MONGODB_URI")&&!e.message.includes("invalid-private-value")));

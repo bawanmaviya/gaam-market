@@ -5,6 +5,7 @@ const settings = z.object({
   MONGODB_URI: z.string().regex(/^mongodb(?:\+srv)?:\/\//),
   MONGODB_DB: z.string().regex(/^[\w-]{1,60}$/),
   APP_ORIGIN: z.url(),
+  APP_DATA_ENV: z.literal("staging").optional(),
   AUTH_GOOGLE_ID: z.string().optional(),
   AUTH_GOOGLE_SECRET: z.string().optional(),
   AWS_REGION: z.string().optional(),
@@ -38,7 +39,12 @@ export function env(source: Record<string, string | undefined> = process.env) {
   }
   const cloud = config.MONGODB_URI.startsWith("mongodb+srv://");
   if (cloud || source.VERCEL) {
-    const target = source.VERCEL_ENV === "production" ? "prod" : source.VERCEL_ENV === "preview" ? "preview" : "dev";
+    let target = "dev";
+    if (source.VERCEL_ENV === "production") {
+      target = config.APP_DATA_ENV === "staging" ? "preview" : "prod";
+    } else if (source.VERCEL_ENV === "preview") {
+      target = "preview";
+    }
     if (!cloud || config.MONGODB_DB !== "gaam_market_" + target) {
       throw new Error("Use the dedicated Atlas database for this environment.");
     }
