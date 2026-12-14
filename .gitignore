@@ -11,6 +11,10 @@
 *.dump
 /backups/
 /private/
+/docs/Codex-Evidence-Pack/private/
+/docs/Codex-Evidence-Pack/artifacts/*
+!/docs/Codex-Evidence-Pack/artifacts/README.md
+!/docs/Codex-Evidence-Pack/artifacts/public/
 /docs/evidence/private/
 /docs/evidence/artifacts/*
 !/docs/evidence/artifacts/README.md

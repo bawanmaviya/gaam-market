@@ -4,7 +4,7 @@ Allowed status values are Not started, In progress, Blocked, Awaiting approval, 
 
 | Stage or work item | Required deliverable | Completed | Pending or blocker | Evidence | Commit | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Setup | Documentation and evidence scaffold | Initial documents | Official rules | [INIT-001](../evidence/stages/01-problem-understanding/INIT-001.md) | Pending | Completed |
+| Setup | Documentation and evidence scaffold | Initial documents | Official rules | [INIT-001](../Codex-Evidence-Pack/stages/01-problem-understanding/INIT-001.md) | Pending | Completed |
 | Lifecycle verification | Exact official stages and per-stage requirements | Organizer program page reviewed | Detailed rules | [Requirements](COMPETITION_REQUIREMENTS.md) | Pending | Blocked |
 | Product discovery | Problem, users, feasibility and MVP | Complete brief and discovery hypotheses | Field validation | [Problem statement](../product/PROBLEM_STATEMENT.md) | — | In progress |
 | Requirements analysis (provisional) | Requirements and MVP acceptance criteria | Scope and acceptance criteria | Approved Phase 1 scope | [Requirements](../product/PRODUCT_REQUIREMENTS.md) | 3b50200 | Completed |
