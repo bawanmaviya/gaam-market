@@ -43,3 +43,5 @@ SES checkpoint, 2026-12-14. The participant showed a verified email identity in 
 The participant reported creating the dedicated staging email IAM user and attaching the sender- and recipient-scoped SES policy provided by Codex. Sending from the hosted app awaits verification.
 
 Vercel reported all four SES settings present as Sensitive in Production before the ready staging deployment. Codex added a rate-limited staging profile action for the signed-in, email-verified sender to send a fixed test message to the configured mailbox. Actual application delivery still requires the operator to use the profile and confirm receipt.
+
+Hosted SES acceptance, 2026-12-14. The participant confirmed receipt of “Gaam Market app email test” and showed the matching signed-in staging profile message in Gmail Spam. This verifies delivery from the hosted app (commit 6cf32cd) through the Sydney SES sandbox to the approved mailbox. The screenshot remains private. Verification-link consumption and password recovery are separate pending workflows.

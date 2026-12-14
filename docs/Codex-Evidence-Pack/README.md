@@ -14,6 +14,6 @@ Gaam Market connects village residents with shops, scheduled deliveries and loca
 
 ## Current verification scope
 
-The hosted storage test covered upload, owner retrieval, denial for a second signed-in customer, deletion and a subsequent read. The participant received the SES console test message in Gmail Spam. Application email delivery and password recovery still need end-to-end verification. The stage mapping and submission format await organizer confirmation.
+The hosted storage test covered upload, owner retrieval, denial for a second signed-in customer, deletion and a subsequent read. The participant received both the SES console test and the hosted app profile test in Gmail Spam. Password-account email verification and password recovery still need end-to-end verification. The stage mapping and submission format await organizer confirmation.
 
 Public prompt excerpts omit private account setup details. Model and reasoning-effort records distinguish recommendations from observed settings. Use the [task template](TASK_EVIDENCE_TEMPLATE.md) to add future evidence and the [capture guidance](SCREENSHOT_INDEX.md) before publishing images.
