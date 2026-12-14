@@ -13,6 +13,7 @@ export type User = {
   passwordHash?: string;
   googleSubject?: string;
   emailVerifiedAt?: Date;
+  emailVerification?: { hash: string; expiresAt: Date };
   role: Role;
   status: Status;
   name: string;

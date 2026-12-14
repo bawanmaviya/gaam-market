@@ -1,4 +1,5 @@
 import {ticket} from "@/lib/google";
+import {issueVerification, tokenHash} from "@/server/verify-email";
 import { NextResponse } from "next/server";
 import { MongoServerError, ObjectId } from "mongodb";
 import { z } from "zod";
@@ -76,6 +77,14 @@ export async function POST(
           reviews: [],
         });
         await startSession(inserted.insertedId);
+        if (!google && env().SES_FROM_EMAIL) {
+          try {
+            await issueVerification(inserted.insertedId, email);
+          } catch (error) {
+            console.error("Signup verification send failed", error instanceof Error ? error.name : "unknown");
+            return success("/" + role + "/profile?verification=retry");
+          }
+        }
         return success("/" + role + "/dashboard");
       }
       const user = await db.users.findOne({ email });
@@ -113,6 +122,23 @@ export async function POST(
     }
     const user = await currentUser();
     if (!user) return fail("Sign in to continue.", 401);
+    if (command === "verify-email" || command === "resend-verification") {
+      const profile = "/" + user.role + "/profile";
+      if (user.status === "suspended") return fail("Account suspended.", 403);
+      if (user.emailVerifiedAt) return success(profile);
+      if (command === "resend-verification") {
+        if (!await allowed("verification:send:" + user._id, 3)) return fail("Try again in 15 minutes.", 429);
+        await issueVerification(user._id, user.email);
+        return success(profile + "?verification=sent");
+      }
+      if (!/^[a-f0-9]{64}$/.test(data.token ?? "")) return fail("Invalid verification link.");
+      const result = await db.users.updateOne({
+        _id: user._id, email: user.email, emailVerifiedAt: { $exists: false },
+        "emailVerification.hash": tokenHash(data.token), "emailVerification.expiresAt": { $gt: now },
+      }, { $set: { emailVerifiedAt: now }, $unset: { emailVerification: "" } });
+      if (!result.modifiedCount) return fail("This link is invalid or expired. Request another from My profile.");
+      return success(profile);
+    }
     if (command === "logout") {
       await logout();
       return success("/");

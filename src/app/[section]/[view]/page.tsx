@@ -30,7 +30,7 @@ export default async function Workspace({
   searchParams,
 }: {
   params: Promise<{ section: string; view: string }>;
-  searchParams: Promise<{ saved?: string; emailTest?: string }>;
+  searchParams: Promise<{ saved?: string; emailTest?: string; verification?: string }>;
 }) {
   const { section, view } = await params;
   if (!isPublicRole(section) && section !== "admin") notFound();
@@ -137,6 +137,12 @@ export default async function Workspace({
             </div>
           ))}
         {view==="profile" && user.status!=="suspended" && storageConfigured() && <PrivateImages/>}
+        {view === "profile" && (user.emailVerifiedAt ? <p>Email verified.</p> :
+          user.status !== "suspended" && <ActionForm command="resend-verification" button="Resend verification email">
+            <p>{(await searchParams).verification === "retry" ? "Your account was created, but the verification email could not be sent." :
+              (await searchParams).verification === "sent" ? "Verification email sent. Check your inbox and Spam folder." :
+              "Email verification pending. Open the link in your latest verification email."}</p>
+          </ActionForm>)}
         {view === "profile" && canTestStagingEmail(user) && (
           <form className="panel" method="post" action="/api/email/staging-test">
             <button type="submit">Send staging test email</button>
