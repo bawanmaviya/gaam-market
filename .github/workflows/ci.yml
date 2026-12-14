@@ -27,6 +27,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:unit
+      - run: node --import tsx scripts/check-catalogue.ts
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test

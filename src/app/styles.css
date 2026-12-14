@@ -472,3 +472,7 @@ footer > a:last-child {
     width: 12px;
   }
 }
+
+.workspace-body, .stack > .panel { min-width: 0; }
+.panel summary, .panel h2 { overflow-wrap: anywhere; }
+details.panel > summary { cursor: pointer; padding-block: 0.5rem; }

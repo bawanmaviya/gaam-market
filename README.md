@@ -39,3 +39,7 @@ The seed creates two labelled demonstration locations, pilot defaults and a priv
 Run npm run lint, npm run typecheck and npm run build. To exercise the built release, use npm start -- --hostname 127.0.0.1 with the local database running. Run npm test against the seeded local server. Playwright uses installed Chrome on Windows or a Playwright Chromium installation; run npx playwright install chromium if needed. Tests add labelled synthetic participants and a location to the local database. Use a dedicated development database name for isolated runs.
 
 The approved hosting target is Vercel with MongoDB Atlas. S3/SES, checkout, delivery, payments, coupons and bookings belong to subsequent feature phases. Phase 1 needs no external provider keys.
+
+## Shop catalogues
+
+Approved shop owners can open Products in their dashboard to add items, edit prices and mark items unavailable. Visitors can browse approved shops and their catalogues at [Shops](https://gaam-market.vercel.app/shops). Cloud operators can follow the [administrator setup and recovery guide](docs/operations/CLOUD_ADMIN.md).

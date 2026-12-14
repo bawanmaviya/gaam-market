@@ -1,6 +1,10 @@
 import { type Collection, MongoClient, ObjectId } from "mongodb";
 import { env } from "./environment";
 import type { Role, Status } from "../lib/domain";
+export type Product = {
+  shopId: ObjectId; name: string; unit: string; pricePaise: number;
+  availability: "available" | "unavailable"; version: number; updatedAt: Date; createdAt: Date;
+};
 export type Review = {
   actor: ObjectId;
   at: Date;
@@ -98,7 +102,9 @@ async function connect() {
       count: number;
       expiresAt: Date;
     }>("limits");
+    const products = db.collection<Product>("products");
     await Promise.all([
+      products.createIndex({shopId: 1, name: 1, _id: 1}),
       users.createIndex({ email: 1 }, { unique: true }),
       users.createIndex({ "passwordReset.hash": 1 }, { sparse: true, unique: true }),
       users.createIndex({ verifiedMobile: 1 }, { sparse: true, unique: true }),
@@ -113,7 +119,7 @@ async function connect() {
     if (c.APP_DATA_ENV === "staging" && c.MONGODB_DB === "gaam_market_preview") {
       await seedDemoLocations(locations);
     }
-    return { db, users, locations, sessions, limits };
+    return { db, users, locations, sessions, limits, products };
   } catch (e) {
     await client.close();
     throw e;

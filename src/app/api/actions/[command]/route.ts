@@ -19,6 +19,7 @@ import {
 } from "@/lib/domain";
 import { matches, passwordHash } from "@/lib/password";
 import { pilotSchema } from "@/lib/settings";
+import { saveProduct, CatalogueError } from "@/server/catalogue";
 import { totp } from "../../../../../scripts/totp";
 
 const fail = (message: string, status = 400) =>
@@ -147,6 +148,14 @@ export async function POST(
     }
     const user = await currentUser();
     if (!user) return fail("Sign in to continue.", 401);
+    if (command === "save-product") {
+      try { await saveProduct(user, data); }
+      catch (error) {
+        if (error instanceof CatalogueError) return fail(error.message, error.status);
+        throw error;
+      }
+      return success("/shop/products?saved=1");
+    }
     if (command === "send-mobile-code" || command === "verify-mobile-code") {
       if (!isPublicRole(user.role) || user.status === "suspended") return fail("Unavailable.", 403);
       if (!mobileOtpConfigured()) return fail("Mobile verification is awaiting configuration.", 503);

@@ -9,34 +9,14 @@ export default async function PublicPage({
 }) {
   const { section } = await params,
     t = await dictionary();
-  if (section === "shops" || section === "services") {
-    const shop = section === "shops";
-    return (
-      <div className="wrap section">
-        <h1>{shop ? t.shopTitle : t.serviceAction}</h1>
-        <p className="lead">
-          {shop
-            ? "Browse shops serving your village."
-            : "Find workers and professionals in your area."}
-        </p>
-        <div className="panel">
-          <h2>
-            {shop ? "Shop listings open soon" : "Service listings open soon"}
-          </h2>
-          <p>
-            Participant registration is open.{" "}
-            {shop ? "Product catalogues" : "Bookable services"} will appear in a
-            later release.
-          </p>
-          <Link
-            className="button"
-            href={shop ? "/become/shop" : "/become/provider"}
-          >
-            {shop ? "Register your shop" : "Offer your services"}
-          </Link>
-        </div>
+  if (section === "services") {
+    return <div className="wrap section">
+      <h1>{t.serviceAction}</h1><p className="lead">Find workers and professionals in your area.</p>
+      <div className="panel"><h2>Service listings open soon</h2>
+        <p>Participant registration is open. Bookable services will appear in a later release.</p>
+        <Link className="button" href="/become/provider">Offer your services</Link>
       </div>
-    );
+    </div>;
   }
   if (section !== "how-it-works") notFound();
   return (

@@ -1,4 +1,5 @@
 import PrivateImages from "@/components/PrivateImages";
+import { ShopProducts } from "@/components/ShopProducts";
 import { canTestStagingEmail } from "@/server/email";
 import { mobileOtpConfigured } from "@/server/mobile-otp";
 import {storageConfigured} from "@/server/storage";
@@ -51,6 +52,7 @@ export default async function Workspace({
       { id: "settings", title: "Pilot settings", Icon: ClipboardCheck },
     );
   }
+  if (role === "shop" && user.status === "approved") nav.push({id: "products", title: "Products", Icon: ClipboardCheck});
   const item = nav.find((n) => n.id === view);
   if (!item) notFound();
   const base = "/" + role + "/";
@@ -113,7 +115,7 @@ export default async function Workspace({
               <article className="panel">
                 <h2>Marketplace access</h2>
                 <p>
-                  {hasPermission(role, user.status, permissions[role][0])
+                  {role === "shop" && user.status === "approved" ? <Link href="/shop/products">Manage products</Link> : hasPermission(role, user.status, permissions[role][0])
                     ? "Verified for " +
                       permissions[role][0].toLowerCase() +
                       " when the marketplace opens."
@@ -123,6 +125,7 @@ export default async function Workspace({
             )}
           </>
         )}
+        {view === "products" && role === "shop" && user.status === "approved" && <ShopProducts shopId={user._id} />}
         {view === "profile" &&
           (isPublicRole(role) ? (
             <ActionForm command="profile" button={t.save} className="panel">
