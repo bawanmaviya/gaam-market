@@ -18,7 +18,7 @@ export async function GET(req:Request){
  const existing=await users.findOne({googleSubject:identity.subject});
  if(existing){
  if(existing.role==="admin"||existing.status==="suspended")return back("/login?google=retry");
- await startSession(existing._id);return back("/"+existing.role+"/dashboard");
+ await startSession(existing._id, existing.sessionVersion);return back("/"+existing.role+"/dashboard");
  }
  if(await users.findOne({email:identity.email}))return back("/login?google=link");
  await saveTicket({purpose:"onboarding",...identity,role:flow.role});

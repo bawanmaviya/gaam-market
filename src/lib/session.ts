@@ -14,7 +14,9 @@ export async function currentUser() {
     hash: digest(token),
     expiresAt: { $gt: new Date() },
   });
-  return session ? db.users.findOne({ _id: session.userId }) : null;
+  if (!session) return null;
+  const user = await db.users.findOne({ _id: session.userId });
+  return user && (user.sessionVersion ?? 0) === (session.sessionVersion ?? 0) ? user : null;
 }
 export async function requireRole(role: Role) {
   const user = await currentUser();
@@ -22,14 +24,14 @@ export async function requireRole(role: Role) {
   if (user.role !== role) redirect("/" + user.role + "/dashboard");
   return user;
 }
-export async function startSession(id: ObjectId) {
+export async function startSession(id: ObjectId, sessionVersion = 0) {
   const jar = await cookies();
   const db = await database();
   const old = jar.get("gaam_session")?.value;
   if (old) await db.sessions.deleteOne({ hash: digest(old) });
   const token = randomBytes(32).toString("hex"),
     expiresAt = new Date(Date.now() + 8 * 3600000);
-  await db.sessions.insertOne({ hash: digest(token), userId: id, expiresAt });
+  await db.sessions.insertOne({ hash: digest(token), userId: id, expiresAt, sessionVersion });
   jar.set("gaam_session", token, {
     httpOnly: true,
     sameSite: "lax",

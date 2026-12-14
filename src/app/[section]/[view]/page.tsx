@@ -1,5 +1,6 @@
 import PrivateImages from "@/components/PrivateImages";
 import { canTestStagingEmail } from "@/server/email";
+import { mobileOtpConfigured } from "@/server/mobile-otp";
 import {storageConfigured} from "@/server/storage";
 import Settings from "@/components/Settings";
 import GoogleButton from "@/components/GoogleButton";
@@ -137,6 +138,20 @@ export default async function Workspace({
             </div>
           ))}
         {view==="profile" && user.status!=="suspended" && storageConfigured() && <PrivateImages/>}
+        {view === "profile" && isPublicRole(role) && user.status !== "suspended" && mobileOtpConfigured() &&
+          <section className="panel"><h2>Mobile verification</h2>
+            {user.verifiedMobile ? <p>Verified number ending in {user.verifiedMobile.slice(-4)}.</p> : <>
+              <ActionForm command="send-mobile-code" button="Send SMS code">
+                <label>Indian mobile number<input type="tel" name="number" required autoComplete="tel" /></label>
+              </ActionForm>
+              {user.mobileChallenge?.ready && user.mobileChallenge.expiresAt > new Date() &&
+                <ActionForm command="verify-mobile-code" button="Verify mobile number">
+                  <label>Code for number ending in {user.mobileChallenge.number.slice(-4)}
+                    <input name="code" inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9]{6}" maxLength={6} />
+                  </label>
+                </ActionForm>}
+            </>}
+          </section>}
         {view === "profile" && (user.emailVerifiedAt ? <p>Email verified.</p> :
           user.status !== "suspended" && <ActionForm command="resend-verification" button="Resend verification email">
             <p>{(await searchParams).verification === "retry" ? "Your account was created, but the verification email could not be sent." :

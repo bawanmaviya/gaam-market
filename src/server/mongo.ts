@@ -11,6 +11,10 @@ export type Review = {
 export type User = {
   email: string;
   passwordHash?: string;
+  passwordReset?: {hash: string; expiresAt: Date};
+  sessionVersion?: number;
+  verifiedMobile?: string;
+  mobileChallenge?: { id: string; number: string; sentAt: Date; expiresAt: Date; attempts: number; ready: boolean };
   googleSubject?: string;
   emailVerifiedAt?: Date;
   emailVerification?: { hash: string; expiresAt: Date };
@@ -86,6 +90,7 @@ async function connect() {
     const sessions = db.collection<{
       hash: string;
       userId: ObjectId;
+      sessionVersion?: number;
       expiresAt: Date;
     }>("sessions");
     const limits = db.collection<{
@@ -95,6 +100,8 @@ async function connect() {
     }>("limits");
     await Promise.all([
       users.createIndex({ email: 1 }, { unique: true }),
+      users.createIndex({ "passwordReset.hash": 1 }, { sparse: true, unique: true }),
+      users.createIndex({ verifiedMobile: 1 }, { sparse: true, unique: true }),
       users.createIndex({ googleSubject: 1 }, { unique: true, sparse: true }),
       users.createIndex({ role: 1, status: 1 }),
       locations.createIndex({ key: 1 }, { unique: true }),

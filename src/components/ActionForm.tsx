@@ -5,11 +5,13 @@ export function ActionForm({
   children,
   button,
   className = "",
+  includeFragmentToken = false,
 }: {
   command: string;
   children?: ReactNode;
   button: string;
   className?: string;
+  includeFragmentToken?: boolean;
 }) {
   const [error, setError] = useState(""),
     [pending, setPending] = useState(false);
@@ -19,6 +21,7 @@ export function ActionForm({
     setError("");
     setPending(true);
     const body = Object.fromEntries(new FormData(e.currentTarget));
+    if (includeFragmentToken) body.token = window.location.hash.slice(1);
     try {
       const response = await fetch("/api/actions/" + command, {
         method: "POST",
