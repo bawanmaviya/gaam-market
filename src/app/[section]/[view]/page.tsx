@@ -1,4 +1,5 @@
 import PrivateImages from "@/components/PrivateImages";
+import { canTestStagingEmail } from "@/server/email";
 import {storageConfigured} from "@/server/storage";
 import Settings from "@/components/Settings";
 import GoogleButton from "@/components/GoogleButton";
@@ -29,7 +30,7 @@ export default async function Workspace({
   searchParams,
 }: {
   params: Promise<{ section: string; view: string }>;
-  searchParams: Promise<{ saved?: string }>;
+  searchParams: Promise<{ saved?: string; emailTest?: string }>;
 }) {
   const { section, view } = await params;
   if (!isPublicRole(section) && section !== "admin") notFound();
@@ -136,6 +137,12 @@ export default async function Workspace({
             </div>
           ))}
         {view==="profile" && user.status!=="suspended" && storageConfigured() && <PrivateImages/>}
+        {view === "profile" && canTestStagingEmail(user) && (
+          <form className="panel" method="post" action="/api/email/staging-test">
+            <button type="submit">Send staging test email</button>
+            {(await searchParams).emailTest === "accepted" && <p role="status">SES accepted the message. Check your inbox and Spam folder.</p>}
+          </form>
+        )}
         {view==="profile" && role!=="admin" && !user.googleSubject && <GoogleButton link/>}
         {view === "notifications" && (
           <div className="panel">
