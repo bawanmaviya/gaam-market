@@ -1,6 +1,7 @@
 import { type Collection, MongoClient, ObjectId } from "mongodb";
 import { env } from "./environment";
 import type { Role, Status } from "../lib/domain";
+import type { Order, DeliveryWindow } from "./orders";
 export type Product = {
   shopId: ObjectId; name: string; unit: string; pricePaise: number;
   availability: "available" | "unavailable"; version: number; updatedAt: Date; createdAt: Date;
@@ -103,7 +104,12 @@ async function connect() {
       expiresAt: Date;
     }>("limits");
     const products = db.collection<Product>("products");
+    const orders = db.collection<Order>("orders");
+    const windows = db.collection<DeliveryWindow>("deliveryWindows");
     await Promise.all([
+      orders.createIndex({customerId:1}, {unique:true, partialFilterExpression:{status:"cart"}}),
+      orders.createIndex({shopId:1, status:1, updatedAt:-1}),
+      windows.createIndex({origin:1,destination:1,start:1,end:1},{unique:true}),
       products.createIndex({shopId: 1, name: 1, _id: 1}),
       users.createIndex({ email: 1 }, { unique: true }),
       users.createIndex({ "passwordReset.hash": 1 }, { sparse: true, unique: true }),
@@ -119,7 +125,7 @@ async function connect() {
     if (c.APP_DATA_ENV === "staging" && c.MONGODB_DB === "gaam_market_preview") {
       await seedDemoLocations(locations);
     }
-    return { db, users, locations, sessions, limits, products };
+    return { client, db, users, locations, sessions, limits, products, orders, windows };
   } catch (e) {
     await client.close();
     throw e;

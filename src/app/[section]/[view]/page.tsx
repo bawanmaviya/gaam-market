@@ -1,5 +1,6 @@
 import PrivateImages from "@/components/PrivateImages";
 import { ShopProducts } from "@/components/ShopProducts";
+import { Cart, Orders, Windows } from "@/components/OrderViews";
 import { canTestStagingEmail } from "@/server/email";
 import { mobileOtpConfigured } from "@/server/mobile-otp";
 import {storageConfigured} from "@/server/storage";
@@ -50,9 +51,12 @@ export default async function Workspace({
       { id: "verification", title: "Verification", Icon: ClipboardCheck },
       { id: "locations", title: "Locations", Icon: MapPin },
       { id: "settings", title: "Pilot settings", Icon: ClipboardCheck },
+      { id: "windows", title: "Delivery windows", Icon: MapPin },
     );
   }
   if (role === "shop" && user.status === "approved") nav.push({id: "products", title: "Products", Icon: ClipboardCheck});
+  if (role === "customer") nav.push({id:"cart",title:"My cart",Icon:ClipboardCheck});
+  if (role === "customer" || role === "shop") nav.push({id:"orders",title:"Orders",Icon:ClipboardCheck});
   const item = nav.find((n) => n.id === view);
   if (!item) notFound();
   const base = "/" + role + "/";
@@ -126,6 +130,9 @@ export default async function Workspace({
           </>
         )}
         {view === "products" && role === "shop" && user.status === "approved" && <ShopProducts shopId={user._id} />}
+        {view === "cart" && role === "customer" && <Cart user={user}/>}
+        {view === "orders" && (role === "customer" || role === "shop") && <Orders user={user}/>}
+        {view === "windows" && role === "admin" && <Windows/>}
         {view === "profile" &&
           (isPublicRole(role) ? (
             <ActionForm command="profile" button={t.save} className="panel">

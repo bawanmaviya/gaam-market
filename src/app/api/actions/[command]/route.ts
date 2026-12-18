@@ -20,6 +20,7 @@ import {
 import { matches, passwordHash } from "@/lib/password";
 import { pilotSchema } from "@/lib/settings";
 import { saveProduct, CatalogueError } from "@/server/catalogue";
+import { checkout, createWindow, decideOrder, OrderError, setQuantity } from "@/server/orders";
 import { totp } from "../../../../../scripts/totp";
 
 const fail = (message: string, status = 400) =>
@@ -148,6 +149,17 @@ export async function POST(
     }
     const user = await currentUser();
     if (!user) return fail("Sign in to continue.", 401);
+    if (command === "cart-quantity" || command === "checkout" || command === "order-decision" || command === "create-window") {
+      try {
+        if (command === "cart-quantity") { await setQuantity(user,data); return success("/customer/cart"); }
+        if (command === "checkout") { await checkout(user,data); return success("/customer/orders"); }
+        if (command === "order-decision") { await decideOrder(user,data); return success("/shop/orders"); }
+        await createWindow(user,data); return success("/admin/windows");
+      } catch (error) {
+        if (error instanceof OrderError) return fail(error.message,409);
+        throw error;
+      }
+    }
     if (command === "save-product") {
       try { await saveProduct(user, data); }
       catch (error) {
