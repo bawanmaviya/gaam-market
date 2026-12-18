@@ -1,3 +1,5 @@
+import { DeliveryCode } from "./DeliveryCode";
+import { DeliveryButton } from "./Deliveries";
 import Link from "next/link";
 import type { WithId } from "mongodb";
 import { database, type User } from "@/server/mongo";
@@ -42,6 +44,7 @@ export async function Orders({user}:{user:WithId<User>}) {
   const db = await database();
   const owner = user.role === "shop" ? {shopId:user._id} : {customerId:user._id};
   const orders = await db.orders.find({...owner,status:{$ne:"cart"}}).sort({updatedAt:-1}).toArray();
+  const riders = user.role === "shop" ? await db.users.find({_id:{$in:orders.flatMap(o=>o.delivery?[o.delivery.riderId]:[])}},{projection:{name:1}}).toArray() : [];
   if (!orders.length) return <p>No order requests yet.</p>;
   return <div className="stack">{orders.map(o=>{
     const r=o.receipt;
@@ -50,6 +53,11 @@ export async function Orders({user}:{user:WithId<User>}) {
       <ul>{r.items.map((i,index)=><li key={index}>{i.quantity} × {i.name} ({i.unit}) · {displayPrice(i.quantity*i.pricePaise)}</li>)}</ul>
       <p>Delivery: {displayPrice(r.fee)} · Total: {displayPrice(r.subtotal+r.fee)}</p>
       <p>{showWindow(r.start)} – {showWindow(r.end)} IST</p>
+      {o.delivery && <p>Delivery: {o.delivery.state}</p>}
+      {user.role==="customer" && o.delivery?.state==="picked up" && <DeliveryCode id={o._id.toString()}/>}
+      {user.role==="shop" && user.status==="approved" && o.delivery?.state==="assigned" && <>
+        <p>Assigned rider: {riders.find(r=>r._id.equals(o.delivery?.riderId))?.name}. Check the order reference before handing over the parcel.</p>
+        <DeliveryButton id={o._id.toString()} step="handover" riderId={o.delivery.riderId.toString()} label="Confirm shop handover"/></>}
       {user.role==="shop" && user.status==="approved" && o.status==="requested" &&
         <ActionForm command="order-decision" button="Save decision"><input type="hidden" name="id" value={o._id.toString()}/>
           <label>Availability<select name="decision" defaultValue="" required><option value="" disabled>Choose a decision</option>

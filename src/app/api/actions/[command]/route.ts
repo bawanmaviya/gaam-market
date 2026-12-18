@@ -20,6 +20,7 @@ import {
 import { matches, passwordHash } from "@/lib/password";
 import { pilotSchema } from "@/lib/settings";
 import { saveProduct, CatalogueError } from "@/server/catalogue";
+import { deliveryAction } from "@/server/deliveries";
 import { checkout, createWindow, decideOrder, OrderError, setQuantity } from "@/server/orders";
 import { totp } from "../../../../../scripts/totp";
 
@@ -149,6 +150,15 @@ export async function POST(
     }
     const user = await currentUser();
     if (!user) return fail("Sign in to continue.", 401);
+    if (command === "delivery") {
+      try {
+        const pin = await deliveryAction(user,data);
+        return pin ? NextResponse.json({pin},{headers:{"Cache-Control":"no-store"}}) : success("/"+user.role+(user.role==="shop"?"/orders":"/deliveries"));
+      } catch (error) {
+        if (error instanceof OrderError) return fail(error.message,409);
+        throw error;
+      }
+    }
     if (command === "cart-quantity" || command === "checkout" || command === "order-decision" || command === "create-window") {
       try {
         if (command === "cart-quantity") { await setQuantity(user,data); return success("/customer/cart"); }

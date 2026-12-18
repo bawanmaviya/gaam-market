@@ -8,6 +8,7 @@ export type Order = {
   customerId: ObjectId; shopId: ObjectId; lines: Line[]; version: number;
   status: "cart" | "requested" | "confirmed" | "declined";
   createdAt: Date; updatedAt: Date;
+  delivery?: import("./deliveries").Delivery;
   receipt?: {items: {name: string; unit: string; pricePaise: number; quantity: number}[];
     shopName: string; subtotal: number; fee: number; payout: number; windowId: ObjectId;
     start: Date; end: Date; address: string; destination: string};

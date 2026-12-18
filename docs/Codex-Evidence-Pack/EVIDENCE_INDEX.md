@@ -27,3 +27,13 @@ The development Atlas integration check in `scripts/check-orders.ts` exercised c
 Codex inspected the repository, edited the order service, database indexes, routes and views, and ran the checks. High reasoning effort is recommended for transaction review. Actual model variant and effort: Not automatically available. Requires participant confirmation.
 
 Vercel reported Ready for commit `81c08a5` on the staging alias. ESLint and the production build passed. A signed-in staging customer saw the cart and order empty states. An HTTP check expecting status 307 failed because the response was 200. Chrome then confirmed both seller orders and admin windows navigated the customer to their own dashboard. All four page checks fit a 360-pixel viewport. A populated checkout through the hosted browser still requires a staged seller, product and delivery window.
+
+### Rider assignment and parcel handover — 18 December 2026
+
+Participant request: “test a full checkout on staging with an approved shop, product and delivery window, then continue with rider assignment, pickup and delivery confirmation.”
+
+Codex used Chrome with separate synthetic shop and customer sessions on the staging site. The test seeded an approved shop and a one-place route window, then created the product through the seller interface. Two ₹25 packs plus ₹40 delivery produced a ₹90 checkout. Customer and shop saw confirmation, and the window had zero places left. The first run timed out waiting for the browser load event. The repeat checked navigation and visible order state separately and passed. Each run removed its own order, catalogue, location, window and account fixtures.
+
+Implementation and testing covered rider route selection, self-claim or admin assignment, pre-handover release, named shop handover, assigned rider pickup and a single-use customer delivery code. The code expires after 15 minutes and permits five attempts. Delivery records custody only. COD collection, shop settlement, rider payment and failed-delivery recovery remain separate work.
+
+The development Atlas test passed concurrent claims, wrong route, manual replacement assignment, stale shop handover, wrong rider, wrong customer, early delivery, exhausted code attempts, code replacement and replay rejection. Eleven unit tests passed. Actual model variant and reasoning effort: Not automatically available. Requires participant confirmation. Recommended effort: high for concurrency and custody transitions.

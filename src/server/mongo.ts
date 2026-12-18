@@ -18,6 +18,7 @@ export type User = {
   passwordHash?: string;
   passwordReset?: {hash: string; expiresAt: Date};
   sessionVersion?: number;
+  deliveryOrigin?: string;
   verifiedMobile?: string;
   mobileChallenge?: { id: string; number: string; sentAt: Date; expiresAt: Date; attempts: number; ready: boolean };
   googleSubject?: string;
@@ -108,6 +109,8 @@ async function connect() {
     const windows = db.collection<DeliveryWindow>("deliveryWindows");
     await Promise.all([
       orders.createIndex({customerId:1}, {unique:true, partialFilterExpression:{status:"cart"}}),
+      orders.createIndex({"delivery.riderId":1,updatedAt:-1}),
+      orders.createIndex({"receipt.windowId":1,status:1}),
       orders.createIndex({shopId:1, status:1, updatedAt:-1}),
       windows.createIndex({origin:1,destination:1,start:1,end:1},{unique:true}),
       products.createIndex({shopId: 1, name: 1, _id: 1}),

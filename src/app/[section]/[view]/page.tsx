@@ -1,3 +1,4 @@
+import { Deliveries } from "@/components/Deliveries";
 import PrivateImages from "@/components/PrivateImages";
 import { ShopProducts } from "@/components/ShopProducts";
 import { Cart, Orders, Windows } from "@/components/OrderViews";
@@ -57,6 +58,7 @@ export default async function Workspace({
   if (role === "shop" && user.status === "approved") nav.push({id: "products", title: "Products", Icon: ClipboardCheck});
   if (role === "customer") nav.push({id:"cart",title:"My cart",Icon:ClipboardCheck});
   if (role === "customer" || role === "shop") nav.push({id:"orders",title:"Orders",Icon:ClipboardCheck});
+  if ((role === "admin" || role === "rider") && user.status === "approved") nav.push({id:"deliveries",title:"Deliveries",Icon:MapPin});
   const item = nav.find((n) => n.id === view);
   if (!item) notFound();
   const base = "/" + role + "/";
@@ -130,6 +132,7 @@ export default async function Workspace({
           </>
         )}
         {view === "products" && role === "shop" && user.status === "approved" && <ShopProducts shopId={user._id} />}
+        {view === "deliveries" && <Deliveries user={user}/>}
         {view === "cart" && role === "customer" && <Cart user={user}/>}
         {view === "orders" && (role === "customer" || role === "shop") && <Orders user={user}/>}
         {view === "windows" && role === "admin" && <Windows/>}
