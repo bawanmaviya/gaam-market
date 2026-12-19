@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { ObjectId } from "mongodb";
 import { database, type User } from "../src/server/mongo";
 import { env } from "../src/server/environment";
+import { moneyAction, settlementDeadline } from "../src/server/payments";
 import { deliveryAction } from "../src/server/deliveries";
 import { checkout, createWindow, decideOrder, quote, setQuantity } from "../src/server/orders";
 
@@ -80,9 +81,40 @@ async function check() {
     await db.orders.updateOne({_id:second._id},{$set:{"delivery.pinIssuedAt":new Date(+now-61000)}});
     const fresh=await action(other,"pin");
     assert.ok(fresh);
-    await action(replacement,"deliver",{pin:fresh});
+    await action(replacement,"deliver",{pin:fresh,collected:"yes"});
     await assert.rejects(action(replacement,"deliver",{pin:fresh}));
     assert.equal((await db.orders.findOne({_id:second._id}))?.delivery?.state,"delivered");
+    const money=(actor:typeof shop,step:string,extra:Record<string,string>={})=>moneyAction(actor,{id,step,reason:"Synthetic check",...extra});
+    assert.equal(settlementDeadline(new Date("2026-12-18T20:00:00Z"),1).toISOString(),"2026-12-20T18:29:59.999Z");
+    await assert.rejects(money(replacement,"confirm"));
+    await money(replacement,"report",{method:"upi"});
+    await money(shop,"dispute");
+    await money(replacement,"report",{method:"cash"});
+    await money(shop,"confirm");
+    await assert.rejects(money(shop,"confirm"));
+    const originalOrder=await db.orders.findOne({_id:second._id});
+    assert.ok(originalOrder?.receipt);
+    const fixtures=[new ObjectId(),new ObjectId(),new ObjectId()];
+    const baseOrder={...originalOrder,payment:{method:"cod" as const,state:"unpaid" as const},delivery:undefined};
+    for(const _id of fixtures) {
+      const {delivery,...copy}=baseOrder;
+      void delivery;
+      await db.orders.insertOne({...copy,_id,receipt:{...originalOrder.receipt,subtotal:120000}});
+    }
+    const attempts=await Promise.allSettled(fixtures.slice(0,2).map(_id=>deliveryAction(replacement,{id:_id.toString(),step:"assign"})));
+    assert.equal(attempts.filter(a=>a.status==="fulfilled").length,1);
+    await db.orders.updateOne({_id:fixtures[2]},{$set:{payment:{method:"shop",state:"shop confirmed"}}});
+    await deliveryAction(replacement,{id:fixtures[2].toString(),step:"assign"});
+    const failedId=fixtures[attempts.findIndex(a=>a.status==="fulfilled")].toString();
+    await deliveryAction(shop,{id:failedId,step:"handover",riderId:replacement._id.toString()});
+    await deliveryAction(replacement,{id:failedId,step:"pickup"});
+    await moneyAction(replacement,{id:failedId,step:"failed",reason:"Customer unavailable"});
+    await assert.rejects(moneyAction(replacement,{id:failedId,step:"returned",reason:"Wrong actor"}));
+    await moneyAction(shop,{id:failedId,step:"returned",reason:"Parcel received intact"});
+    await db.windows.updateOne({_id:slot._id},{$inc:{remaining:1,capacity:1}});
+    await moneyAction(other,{id:failedId,step:"retry",reason:"Retry requested",window:slot._id.toString()});
+    assert.equal((await db.orders.findOne({_id:new ObjectId(failedId)}))?.status,"requested");
+    await db.orders.deleteMany({_id:{$in:fixtures}});
     assert.equal(await db.orders.countDocuments({shopId:shop._id,status:"confirmed"}),1);
   } finally {
     await db.orders.deleteMany({shopId:shop._id});

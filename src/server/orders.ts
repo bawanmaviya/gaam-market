@@ -8,6 +8,9 @@ export type Order = {
   customerId: ObjectId; shopId: ObjectId; lines: Line[]; version: number;
   status: "cart" | "requested" | "confirmed" | "declined";
   createdAt: Date; updatedAt: Date;
+  payment?: import("./payments").Payment;
+  deliveryHistory?: import("./deliveries").Delivery[];
+  moneyEvents?: import("./payments").MoneyEvent[];
   delivery?: import("./deliveries").Delivery;
   receipt?: {items: {name: string; unit: string; pricePaise: number; quantity: number}[];
     shopName: string; subtotal: number; fee: number; payout: number; windowId: ObjectId;
@@ -107,7 +110,7 @@ export async function checkout(user: WithId<User>, data: Record<string,string>) 
     const slot = await db.windows.findOneAndUpdate({_id:slotId, origin:shop.location, destination:buyer.location,
       cutoff:{$gt:now}, remaining:{$gt:0}}, {$inc:{remaining:-1}}, {session});
     if (!slot) throw new OrderError("This window is full or closed. Choose another window.");
-    await db.orders.updateOne({_id:id, status:"cart"}, {$set:{status:"requested", updatedAt:now,
+    await db.orders.updateOne({_id:id, status:"cart"}, {$set:{status:"requested", updatedAt:now, payment:{method:z.enum(["cod","shop"]).parse(data.payment??"cod"),state:"unpaid"},
       receipt:{items:q.items.map(i=>({name:i.name,unit:i.unit,pricePaise:i.pricePaise,quantity:i.quantity})),
         subtotal:q.subtotal, shopName:shop.details.shopName, fee:slot.fee, payout:slot.payout, windowId:slotId,
         start:slot.start,end:slot.end,address:buyer.details.address,destination:buyer.location}}, $inc:{version:1}}, {session});

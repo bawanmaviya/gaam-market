@@ -1,3 +1,4 @@
+import { PaymentPanel } from "./PaymentPanel";
 import { DeliveryCode } from "./DeliveryCode";
 import { DeliveryButton } from "./Deliveries";
 import Link from "next/link";
@@ -36,7 +37,7 @@ export async function Cart({user}:{user:WithId<User>}) {
         <input type="hidden" name="window" value={s._id.toString()}/>
         <p>{showWindow(s.start)} – {showWindow(s.end)} IST</p>
         <p>Delivery: {displayPrice(s.fee)} · Total: {displayPrice(q.subtotal+s.fee)}</p>
-        <p>The shop will confirm availability. No payment is collected here.</p>
+        <label>Product payment<select name="payment"><option value="cod">Cash on delivery</option><option value="shop">Pay shop directly</option></select></label><p>The shop will confirm availability. Direct shop payments require shop confirmation before assignment.</p>
       </ActionForm>)}</>;
 }
 
@@ -51,7 +52,7 @@ export async function Orders({user}:{user:WithId<User>}) {
     if (!r) return null;
     return <article key={o._id.toString()} className="panel"><h2>{r.shopName}</h2><p>Order {o._id.toString()} · {o.status}</p>
       <ul>{r.items.map((i,index)=><li key={index}>{i.quantity} × {i.name} ({i.unit}) · {displayPrice(i.quantity*i.pricePaise)}</li>)}</ul>
-      <p>Delivery: {displayPrice(r.fee)} · Total: {displayPrice(r.subtotal+r.fee)}</p>
+      <PaymentPanel order={o} user={user}/><p>Delivery: {displayPrice(r.fee)} · Total: {displayPrice(r.subtotal+r.fee)}</p>
       <p>{showWindow(r.start)} – {showWindow(r.end)} IST</p>
       {o.delivery && <p>Delivery: {o.delivery.state}</p>}
       {user.role==="customer" && o.delivery?.state==="picked up" && <DeliveryCode id={o._id.toString()}/>}

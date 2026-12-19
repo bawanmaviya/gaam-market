@@ -18,6 +18,7 @@ export type User = {
   passwordHash?: string;
   passwordReset?: {hash: string; expiresAt: Date};
   sessionVersion?: number;
+  codRevision?: number;
   deliveryOrigin?: string;
   verifiedMobile?: string;
   mobileChallenge?: { id: string; number: string; sentAt: Date; expiresAt: Date; attempts: number; ready: boolean };
@@ -107,6 +108,7 @@ async function connect() {
     const products = db.collection<Product>("products");
     const orders = db.collection<Order>("orders");
     const windows = db.collection<DeliveryWindow>("deliveryWindows");
+    await db.collection("settings").updateOne({key:"pilot"},{$setOnInsert:{key:"pilot",version:0,codLimitPaise:200000,settlementDays:1,shopMonthlyPaise:29900,providerMonthlyPaise:9900,promotionMonths:6,promotionActive:false,graceDays:7,couponUsesPerAccount:1}},{upsert:true});
     await Promise.all([
       orders.createIndex({customerId:1}, {unique:true, partialFilterExpression:{status:"cart"}}),
       orders.createIndex({"delivery.riderId":1,updatedAt:-1}),

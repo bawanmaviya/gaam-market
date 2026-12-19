@@ -1,3 +1,5 @@
+import { pilotPolicy } from "@/server/payments";
+import { PaymentPanel } from "./PaymentPanel";
 import type { WithId } from "mongodb";
 import { ActionForm } from "./ActionForm";
 import { database, type User } from "@/server/mongo";
@@ -22,7 +24,9 @@ export async function Deliveries({user}:{user:WithId<User>}) {
     {projection:{name:1,location:1,deliveryOrigin:1}}).toArray() : [];
   const assigned = await db.orders.find({status:"confirmed",...(admin?{delivery:{$exists:true}}:{"delivery.riderId":user._id})},
     {projection:{"delivery.pinHash":0}}).sort({updatedAt:-1}).toArray();
-  return <>{!admin && <ActionForm command="delivery" button="Save pickup location" className="panel">
+  const policy=await pilotPolicy();
+  const exposure=assigned.filter(o=>o.payment?.method==="cod" && o.payment.settlement!=="confirmed" && o.delivery?.state!=="returned").reduce((sum,o)=>sum+(o.receipt?.subtotal??0),0);
+  return <>{!admin && <p>COD exposure including assigned orders: {displayPrice(exposure)}. Limit: {displayPrice(policy.codLimitPaise)}.</p>}{!admin && <ActionForm command="delivery" button="Save pickup location" className="panel">
     <input type="hidden" name="step" value="route"/>
     <label>Pickup location<select name="origin" defaultValue={user.deliveryOrigin??""} required>
       <option value="">Choose location</option>{places.filter(p=>p._id.toString()!==user.location).map(p=><option key={p._id.toString()} value={p._id.toString()}>{p.name}</option>)}
@@ -43,12 +47,12 @@ export async function Deliveries({user}:{user:WithId<User>}) {
     {assigned.map(order=>{
       const id=order._id.toString(), delivery=order.delivery!, receipt=order.receipt!;
       return <article key={id} className="panel"><h3>{receipt.shopName}</h3><p>Order {id} · {delivery.state}</p>
-        <p>{showWindow(receipt.start)} – {showWindow(receipt.end)} IST</p>
+        <PaymentPanel order={order} user={user}/><p>{showWindow(receipt.start)} – {showWindow(receipt.end)} IST</p>
         {delivery.state!=="delivered" && <p>Deliver to {receipt.address}</p>}
         {!admin && delivery.state==="assigned" && <><p>Wait for the shop to confirm handover.</p><DeliveryButton id={id} step="release" label="Release assignment"/></>}
         {!admin && delivery.state==="released by shop" && <DeliveryButton id={id} step="pickup" label="Confirm pickup"/>}
         {!admin && delivery.state==="picked up" && <ActionForm command="delivery" button="Confirm delivery"><input type="hidden" name="id" value={id}/>
-          <input type="hidden" name="step" value="deliver"/><label>Customer handover code<input name="pin" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6}/></label></ActionForm>}
+          <label><input type="checkbox" name="collected" value="yes" required/>Collected {displayPrice((order.payment?.method==="cod"?receipt.subtotal:0)+receipt.fee)} from the customer</label><input type="hidden" name="step" value="deliver"/><label>Customer handover code<input name="pin" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6}/></label></ActionForm>}
       </article>;
     })}</>;
 }

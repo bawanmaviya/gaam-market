@@ -86,10 +86,44 @@ async function run() {
     const code=(await message.textContent())?.match(/\b\d{6}\b/)?.[0];
     assert.ok(code,"Customer received a handover code");
     await courier.getByLabel("Customer handover code").fill(code);
+    await courier.getByLabel(/Collected/).check();
     await courier.getByRole("button",{name:"Confirm delivery"}).click();
     await expect(courier.getByText(/Order .*delivered/)).toBeVisible({timeout:90000});
     await buyer.reload();
     await expect(buyer.getByText("Delivery: delivered")).toBeVisible();
+    const report=courier.locator("form").filter({has:courier.getByRole("button",{name:"Report shop payment"})});
+    await report.getByLabel("Payment method").selectOption("upi");
+    await report.getByLabel("Reason or payment reference").fill("Synthetic UPI receipt");
+    await report.getByRole("button",{name:"Report shop payment"}).click();
+    await seller.reload();
+    const confirm=seller.locator("form").filter({has:seller.getByRole("button",{name:"Confirm shop settlement"})});
+    await confirm.getByLabel("Reason or payment reference").fill("Synthetic shop bank receipt checked");
+    await confirm.getByRole("button",{name:"Confirm shop settlement"}).click();
+    await expect(seller.getByText(/Settlement: confirmed/)).toBeVisible({timeout:90000});
+    const completed=await db.collection("orders").findOne({shopId:shop,customerId:customer});
+    assert.equal(completed?.payment.settlement,"confirmed");
+    assert.equal(completed?.payment.riderEarnings,4000);
+    const failedId=new ObjectId(), nextWindow=new ObjectId();
+    await db.collection("orders").insertOne({...completed,_id:failedId,payment:{method:"cod",state:"unpaid"},
+      delivery:{riderId:rider,state:"picked up",assignedAt:new Date(),assignedBy:rider}});
+    await db.collection("deliveryWindows").insertOne({_id:nextWindow,origin:from.toString(),destination:to.toString(),
+      cutoff:new Date(Date.now()+3600000),start:new Date(Date.now()+7200000),end:new Date(Date.now()+10800000),
+      capacity:1,remaining:1,fee:4000,payout:4000,fixture:true});
+    await courier.reload();
+    const fail=courier.locator("form").filter({has:courier.getByRole("button",{name:"Report failed delivery"})});
+    await fail.getByLabel("Reason or payment reference").fill("Synthetic unavailable customer");
+    await fail.getByRole("button",{name:"Report failed delivery"}).click();
+    await expect(courier.getByText(/Order .*failed/)).toBeVisible({timeout:90000});
+    await seller.reload();
+    const returned=seller.locator("form").filter({has:seller.getByRole("button",{name:"Confirm parcel returned"})});
+    await returned.getByLabel("Reason or payment reference").fill("Synthetic parcel returned intact");
+    await returned.getByRole("button",{name:"Confirm parcel returned"}).click();
+    await expect(seller.getByText("Delivery: returned")).toBeVisible({timeout:90000});
+    await buyer.reload();
+    await buyer.getByRole("button",{name:"Request another delivery"}).click();
+    await expect(buyer.getByText(/Order .*requested/)).toBeVisible({timeout:90000});
+    assert.equal((await db.collection("orders").findOne({_id:failedId}))?.status,"requested");
+    console.log("Hosted COD collection, UPI settlement confirmation, failed delivery, shop return and customer rebooking passed.");
     console.log("Hosted route claim, shop handover, rider pickup and customer-code delivery passed.");
     console.log("Hosted product creation, two-unit checkout, 90 rupee total, capacity reservation and seller confirmation passed.");
   } finally {
@@ -99,7 +133,7 @@ async function run() {
       await db.collection("products").deleteMany({shopId:shop});
       await db.collection("sessions").deleteMany({userId:{$in:[shop,customer,rider]}});
       await db.collection("users").deleteMany({_id:{$in:[shop,customer,rider]}});
-      await db.collection("deliveryWindows").deleteOne({_id:window});
+      await db.collection("deliveryWindows").deleteMany({origin:from.toString(),fixture:true});
       await db.collection("locations").deleteMany({_id:{$in:[from,to]}});
     } finally {await client.close();}
   }

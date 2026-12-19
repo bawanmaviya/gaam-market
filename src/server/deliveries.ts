@@ -1,3 +1,4 @@
+import { assertExposure, lockRider, pilotPolicy, settlementDeadline } from "./payments";
 import { randomInt } from "node:crypto";
 import { ObjectId, type WithId } from "mongodb";
 import { z } from "zod";
@@ -9,7 +10,7 @@ export type Delivery = {
   riderId: ObjectId;
   assignedBy: ObjectId;
   assignedAt: Date;
-  state: "assigned" | "released by shop" | "picked up" | "delivered";
+  state: "assigned" | "released by shop" | "picked up" | "delivered" | "failed" | "returned";
   releasedAt?: Date;
   pickedUpAt?: Date;
   deliveredAt?: Date;
@@ -34,13 +35,18 @@ export async function deliveryAction(user: WithId<User>, data: Record<string,str
   if (data.step === "assign" && (user.role === "admin" || user.role === "rider")) {
     const riderId = user.role === "rider" ? user._id : reference.parse(data.riderId);
     const rider = await db.users.findOne({_id:riderId,role:"rider",status:"approved"});
-    const order = await db.orders.findOne(key,{projection:{receipt:1}});
+    const order = await db.orders.findOne(key);
     if (!order?.receipt || !rider?.deliveryOrigin) throw new OrderError("Choose an approved rider with a configured route.");
     const window = await db.windows.findOne({_id:order.receipt.windowId,origin:rider.deliveryOrigin,destination:rider.location,end:{$gt:now}});
     if (!window) throw new OrderError("The order is outside this rider’s route or delivery window.");
+    if (!order.payment) throw new OrderError("The customer must choose a payment method for this existing order.");
+    if (order.payment?.method==="shop" && order.payment.state!=="shop confirmed") throw new OrderError("The shop must confirm product payment first.");
+    await db.client.withSession(session=>session.withTransaction(async()=>{
+    if(order.payment?.method==="cod") await assertExposure(riderId,order.receipt!.subtotal,session);
     const result = await db.orders.updateOne({...key,delivery:{$exists:false}},
-      {$set:{delivery:{riderId,assignedBy:user._id,assignedAt:now,state:"assigned"},updatedAt:now}});
+      {$set:{delivery:{riderId,assignedBy:user._id,assignedAt:now,state:"assigned"},updatedAt:now}},{session});
     if (!result.modifiedCount) throw new OrderError("This order is already assigned. Refresh your deliveries.");
+    }));
     return;
   }
   const owned = {...key,"delivery.riderId":user._id};
@@ -68,8 +74,15 @@ export async function deliveryAction(user: WithId<User>, data: Record<string,str
       {$inc:{"delivery.attempts":1}},{projection:{"delivery.pinHash":1}});
     const hash = proof?.delivery?.pinHash;
     if (!hash || !await matches(pin,hash)) throw new OrderError("Check the delivery window and code. The customer can request a new code.");
+    await db.client.withSession(session=>session.withTransaction(async()=>{
+    const order=await db.orders.findOne({...owned,"delivery.state":"picked up","delivery.pinHash":hash},{session});
+    if(!order?.receipt) throw new OrderError("Delivery changed. Refresh.");
+    const policy=await pilotPolicy();
+    if(order.payment && data.collected!=="yes") throw new OrderError("Confirm collection of the displayed product and delivery amount.");
+    if(order.payment?.method==="cod") await lockRider(user._id,session);
     changed = await db.orders.updateOne({...owned,"delivery.state":"picked up","delivery.pinHash":hash},
-      {$set:{"delivery.state":"delivered","delivery.deliveredAt":now,updatedAt:now},$unset:{"delivery.pinHash":"","delivery.attempts":"","delivery.pinIssuedAt":""}});
+      {$set:{...(order.payment?{payment:{...order.payment,state:order.payment.method==="cod"?"collected" as const:order.payment.state,collectedAt:now,dueAt:settlementDeadline(now,policy.settlementDays),deliveryFeeCollected:order.receipt.fee,riderEarnings:order.receipt.payout}}:{}),"delivery.state":"delivered","delivery.deliveredAt":now,updatedAt:now},$unset:{"delivery.pinHash":"","delivery.attempts":"","delivery.pinIssuedAt":""}},{session});
+    }));
   } else throw new OrderError("This delivery action is unavailable for your role.");
-  if (!changed.modifiedCount) throw new OrderError("Delivery changed or is unavailable. Refresh to see its current status.");
+  if (!changed?.modifiedCount) throw new OrderError("Delivery changed or is unavailable. Refresh to see its current status.");
 }
