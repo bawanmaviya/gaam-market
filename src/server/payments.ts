@@ -57,6 +57,7 @@ export async function moneyAction(user:WithId<User>,data:Record<string,string>) 
     } else if(data.step==="report" && rider && payment?.state==="collected" && payment.settlement!=="confirmed") {
       payment={...payment,settlement:"reported",settlementMethod:z.enum(["upi","cash"]).parse(data.method),reference:reason};
     } else if((data.step==="confirm" || data.step==="dispute") && (seller||admin) && payment?.state==="collected" && payment.settlement!=="confirmed") {
+      if(data.step==="dispute" && payment.settlement==="disputed") throw new OrderError("This settlement is already disputed.");
       if(!admin && payment.settlement!=="reported") throw new OrderError("Wait for the rider’s payment report.");
       payment={...payment,settlement:data.step==="confirm"?"confirmed":"disputed"};
       await lockRider(delivery!.riderId,session);
