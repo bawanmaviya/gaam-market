@@ -95,6 +95,7 @@ async function run() {
     await report.getByLabel("Payment method").selectOption("upi");
     await report.getByLabel("Reason or payment reference").fill("Synthetic UPI receipt");
     await report.getByRole("button",{name:"Report shop payment"}).click();
+    await expect(courier.getByText(/Settlement: reported/)).toBeVisible({timeout:90000});
     await seller.reload();
     const confirm=seller.locator("form").filter({has:seller.getByRole("button",{name:"Confirm shop settlement"})});
     await confirm.getByLabel("Reason or payment reference").fill("Synthetic shop bank receipt checked");
