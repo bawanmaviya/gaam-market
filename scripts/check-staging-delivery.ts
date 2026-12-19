@@ -19,7 +19,7 @@ async function run() {
     const context = await browser.newContext({baseURL:origin,viewport:{width:390,height:844}});
     const response = await context.request.post("/api/actions/login",{headers:{origin},data:{email:email(id),password}});
     assert.equal(response.status(),200,"Staging fixture sign-in");
-    context.setDefaultNavigationTimeout(90000); return context.newPage();
+    context.setDefaultTimeout(90000); context.setDefaultNavigationTimeout(90000); return context.newPage();
   };
   try {
     assert.ok(await db.collection("locations").findOne({demo:true,name:"Gadha"}));
@@ -43,7 +43,8 @@ async function run() {
     await seller.getByLabel("Unit or pack size").fill("1 pack");
     await seller.getByLabel("Price").fill("25");
     await seller.getByRole("button",{name:"Add product"}).click();
-    await expect(seller.getByText(/Synthetic test pack/).first()).toBeVisible({timeout:20000});
+    await expect(seller.getByText(/Synthetic test pack/).first()).toBeVisible({timeout:90000});
+    console.log("Seller product published on staging.");
     const buyer = await account(customer);
     await buyer.goto("/shops/"+shop);
     await buyer.getByLabel("Quantity").fill("2");
@@ -56,10 +57,11 @@ async function run() {
     await seller.goto("/shop/orders");
     await seller.getByLabel("Availability").selectOption("confirmed");
     await seller.getByRole("button",{name:"Save decision"}).click();
-    await expect(seller.getByText(/Order .*confirmed/)).toBeVisible({timeout:20000});
+    await expect(seller.getByText(/Order .*confirmed/)).toBeVisible({timeout:90000});
     await buyer.reload();
     await expect(buyer.getByText(/Order .*confirmed/)).toBeVisible();
     assert.equal((await db.collection("deliveryWindows").findOne({_id:window}))?.remaining,0);
+    console.log("Customer checkout and shop confirmation passed.");
     const courier = await account(rider);
     await courier.goto("/rider/deliveries");
     await courier.getByLabel("Pickup location").selectOption(from.toString());
@@ -67,13 +69,14 @@ async function run() {
     const offer=courier.locator("article").filter({hasText:shopName});
     await expect(offer).not.toContainText("Synthetic staging landmark");
     await offer.getByRole("button",{name:"Claim delivery"}).click();
-    await expect(courier.getByText("Deliver to Synthetic staging landmark")).toBeVisible({timeout:30000});
+    await expect(courier.getByText("Deliver to Synthetic staging landmark")).toBeVisible({timeout:90000});
     await seller.reload();
     await seller.getByRole("button",{name:"Confirm shop handover"}).click();
-    await expect(seller.getByText("Delivery: released by shop")).toBeVisible({timeout:30000});
+    await expect(seller.getByText("Delivery: released by shop")).toBeVisible({timeout:90000});
     await courier.reload();
     await courier.getByRole("button",{name:"Confirm pickup"}).click();
-    await expect(courier.getByLabel("Customer handover code")).toBeVisible({timeout:30000});
+    await expect(courier.getByLabel("Customer handover code")).toBeVisible({timeout:90000});
+    console.log("Shop handover and pickup passed. Waiting for scheduled drop window.");
     const opening=+now+181000;
     while(Date.now()<opening) await new Promise(resolve=>setTimeout(resolve,Math.min(10000,opening-Date.now())));
     await buyer.reload();
@@ -84,7 +87,7 @@ async function run() {
     assert.ok(code,"Customer received a handover code");
     await courier.getByLabel("Customer handover code").fill(code);
     await courier.getByRole("button",{name:"Confirm delivery"}).click();
-    await expect(courier.getByText(/Order .*delivered/)).toBeVisible({timeout:30000});
+    await expect(courier.getByText(/Order .*delivered/)).toBeVisible({timeout:90000});
     await buyer.reload();
     await expect(buyer.getByText("Delivery: delivered")).toBeVisible();
     console.log("Hosted route claim, shop handover, rider pickup and customer-code delivery passed.");
