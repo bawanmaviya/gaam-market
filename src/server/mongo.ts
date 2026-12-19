@@ -106,10 +106,15 @@ async function connect() {
       expiresAt: Date;
     }>("limits");
     const products = db.collection<Product>("products");
+    const slots=db.collection<import("./bookings").Slot>("serviceSlots");
+    const bookings=db.collection<import("./bookings").Booking>("bookings");
     const orders = db.collection<Order>("orders");
     const windows = db.collection<DeliveryWindow>("deliveryWindows");
     await db.collection("settings").updateOne({key:"pilot"},{$setOnInsert:{key:"pilot",version:0,codLimitPaise:200000,settlementDays:1,shopMonthlyPaise:29900,providerMonthlyPaise:9900,promotionMonths:6,promotionActive:false,graceDays:7,couponUsesPerAccount:1}},{upsert:true});
     await Promise.all([
+      slots.createIndex({providerId:1,start:1},{unique:true}),
+      bookings.createIndex({providerId:1,start:1},{unique:true,partialFilterExpression:{status:{$in:["requested","accepted","working","finished","completed"]}}}),
+      bookings.createIndex({customerId:1,updatedAt:-1}),
       orders.createIndex({customerId:1}, {unique:true, partialFilterExpression:{status:"cart"}}),
       orders.createIndex({"delivery.riderId":1,updatedAt:-1}),
       orders.createIndex({"receipt.windowId":1,status:1}),
@@ -130,7 +135,7 @@ async function connect() {
     if (c.APP_DATA_ENV === "staging" && c.MONGODB_DB === "gaam_market_preview") {
       await seedDemoLocations(locations);
     }
-    return { client, db, users, locations, sessions, limits, products, orders, windows };
+    return { slots, bookings, client, db, users, locations, sessions, limits, products, orders, windows };
   } catch (e) {
     await client.close();
     throw e;

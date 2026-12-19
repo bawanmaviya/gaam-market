@@ -1,3 +1,4 @@
+import { Services } from "@/components/Bookings";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Entry, RouteStrip } from "@/components/Market";
@@ -12,10 +13,7 @@ export default async function PublicPage({
   if (section === "services") {
     return <div className="wrap section">
       <h1>{t.serviceAction}</h1><p className="lead">Find workers and professionals in your area.</p>
-      <div className="panel"><h2>Service listings open soon</h2>
-        <p>Participant registration is open. Bookable services will appear in a later release.</p>
-        <Link className="button" href="/become/provider">Offer your services</Link>
-      </div>
+      <Services/><Link className="button" href="/become/provider">Offer your services</Link>
     </div>;
   }
   if (section !== "how-it-works") notFound();

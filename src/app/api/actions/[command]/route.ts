@@ -20,6 +20,7 @@ import {
 import { matches, passwordHash } from "@/lib/password";
 import { pilotSchema } from "@/lib/settings";
 import { saveProduct, CatalogueError } from "@/server/catalogue";
+import { bookingAction, BookingError } from "@/server/bookings";
 import { moneyAction } from "@/server/payments";
 import { deliveryAction } from "@/server/deliveries";
 import { checkout, createWindow, decideOrder, OrderError, setQuantity } from "@/server/orders";
@@ -151,6 +152,15 @@ export async function POST(
     }
     const user = await currentUser();
     if (!user) return fail("Sign in to continue.", 401);
+    if(command==="booking") {
+      try {
+        await bookingAction(user,data);
+        return success("/"+user.role+"/bookings");
+      } catch(error) {
+        if(error instanceof BookingError) return fail(error.message,409);
+        throw error;
+      }
+    }
     if(command==="money"){
       try {await moneyAction(user,data);return success("/"+user.role+((user.role==="shop"||user.role==="customer")?"/orders":"/deliveries"));}
       catch(error){if(error instanceof OrderError)return fail(error.message,409);throw error;}

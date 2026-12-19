@@ -1,3 +1,4 @@
+import { Bookings } from "@/components/Bookings";
 import { Deliveries } from "@/components/Deliveries";
 import PrivateImages from "@/components/PrivateImages";
 import { ShopProducts } from "@/components/ShopProducts";
@@ -59,6 +60,7 @@ export default async function Workspace({
   if (role === "customer") nav.push({id:"cart",title:"My cart",Icon:ClipboardCheck});
   if (role === "customer" || role === "shop") nav.push({id:"orders",title:"Orders",Icon:ClipboardCheck});
   if ((role === "admin" || role === "rider") && user.status === "approved") nav.push({id:"deliveries",title:"Deliveries",Icon:MapPin});
+  if (role==="customer" || role==="provider") nav.push({id:"bookings",title:"Service bookings",Icon:ClipboardCheck});
   const item = nav.find((n) => n.id === view);
   if (!item) notFound();
   const base = "/" + role + "/";
@@ -132,6 +134,7 @@ export default async function Workspace({
           </>
         )}
         {view === "products" && role === "shop" && user.status === "approved" && <ShopProducts shopId={user._id} />}
+        {view === "bookings" && <Bookings user={user}/>}
         {view === "deliveries" && <Deliveries user={user}/>}
         {view === "cart" && role === "customer" && <Cart user={user}/>}
         {view === "orders" && (role === "customer" || role === "shop") && <Orders user={user}/>}
